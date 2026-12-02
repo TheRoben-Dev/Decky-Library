@@ -1,7 +1,7 @@
 {
   "name": "Dossier",
   "author": "TheRoben-Dev",
-  "version": "v0.1.0",
+  "version": "v0.1.1",
   "description": "Nightgrid · Dossier: \"Light, on record.\" Neutral ink and paper with one Signal red used sparingly, square corners, 1px hairline frames with + crosshairs instead of glow and shadow, inverted paper for the focused thing, Instrument Serif titles, JetBrains Mono data and Inter body. A pre-rendered photon-field still behind Home, Library and pages; nothing animates. Covers Home, Library, game pages, Settings, menus, Quick Access, Friends & Chat, Store, Downloads, Search, Media, Achievements, keyboard and notifications, and re-skins every Decky-Library plugin. Options: font, backdrop, hero art, plugin skin.",
   "target": "System-Wide",
   "manifest_version": 9,

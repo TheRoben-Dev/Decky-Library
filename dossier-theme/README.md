@@ -56,5 +56,5 @@ Lowpoly) off first; they style the same elements.
 Bump `version` in `Dossier/theme.json` and push; `dossier-release.yml` publishes `dossier-theme-vX.Y.Z`
 with `Dossier.zip` and its SHA-256, which Library Hub installs.
 
-Not yet tested on hardware as of v0.1.0. Selectors are the same CSS Loader stable names Nightgrid and
+Not yet tested on hardware as of v0.1.1. Selectors are the same CSS Loader stable names Nightgrid and
 Lowpoly use.
