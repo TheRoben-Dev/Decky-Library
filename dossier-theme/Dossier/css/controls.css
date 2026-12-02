@@ -298,3 +298,13 @@
 .BasicUI .gamepadcontextmenu_ContextMenuSeparator {
   background-color: var(--dz-line);
 }
+
+/* ── Decky-Library plugin pages ──────────────────────────── */
+/* Their primary buttons (`.primary`, lowercase; Steam's own is `.Primary`) are paper at rest, so the
+ * inverted focus above would look unchanged: focused, they take the plugin skin's hot colour
+ * (Signal red) instead. */
+.BasicUI button.DialogButton.primary:enabled:is(.gpfocus, :focus, :hover) {
+  background: var(--ng-primary-hot, var(--dz-signal)) !important;
+  color: var(--ng-primary-hot-text, var(--dz-paper)) !important;
+  border-color: var(--ng-primary-hot, var(--dz-signal)) !important;
+}

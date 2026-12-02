@@ -34,6 +34,8 @@ Dossier's `css/plugin-skin.css` defines those tokens, so Quick Access panels and
 (Itch, Epic, GOG, Amazon, Grid Art, Library Hub, Vex, Ally Tweaks …) switch to ink and paper,
 flat hairlines (no glow, no focus lift), serif page titles, mono section labels and a Signal red
 focused primary button. Turn Dossier off, or set Plugin skin to Nightgrid, and they look as before.
+![A plugin page with the Dossier skin: Itch Library (mock-up from the plugin's real CSS)](docs/preview-plugins.png)
+
 Game artwork the store plugins already generated (cover/hero images) is a saved image and keeps its look.
 
 ## Install
@@ -48,7 +50,7 @@ Lowpoly) off first; they style the same elements.
 - `Dossier/css/plugin-skin.css` the plugin token contract
 - `Dossier/fonts/` Instrument Serif, JetBrains Mono, Inter (SIL OFL 1.1, licences included). Faces only download when text needs them.
 - `Dossier/images/photon.png`, `grid.png` backdrop stills, from `tools/render_backdrop.py`
-- `tools/preview/` the mock-up used for `docs/preview.png` (`node tools/preview/render.js`)
+- `tools/preview/` the mock-ups behind `docs/preview*.png` (`node tools/preview/render.js [mock.html|plugin.html] [out.png]`)
 
 ## Releases
 Bump `version` in `Dossier/theme.json` and push; `dossier-release.yml` publishes `dossier-theme-vX.Y.Z`
