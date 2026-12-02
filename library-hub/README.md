@@ -1,7 +1,7 @@
 # Library Hub (Decky plugin)
 
 One Quick Access panel that installs, updates and removes everything published from this repo:
-the CSS Loader themes ([Nightgrid](../nightgrid-theme/), [Lowpoly](../lowpoly-theme/)) and every Decky plugin here (Vex Performance,
+the CSS Loader themes ([Nightgrid](../nightgrid-theme/), [Lowpoly](../lowpoly-theme/), [Dossier](../dossier-theme/)) and every Decky plugin here (Vex Performance,
 Proton Picker, Ally Tweaks, and any later ones), including Library Hub itself.
 
 It replaces **Nightgrid Updater**: on first start Library Hub removes it (through Decky's uninstaller)
@@ -14,7 +14,7 @@ and shows a toast.
   plugins in one Decky confirmation (each one checksum-checked first), Library Hub itself last.
 - Plugins are installed through Decky Loader's own installer (`utilities/install_plugin`), so you get
   Decky's normal confirmation prompt and Decky loads the new version without a restart.
-- Themes are installed into `~/homebrew/themes/<Theme>` (`Nightgrid`, `Lowpoly`) and CSS Loader is
+- Themes are installed into `~/homebrew/themes/<Theme>` (`Nightgrid`, `Lowpoly`, `Dossier`) and CSS Loader is
   reloaded; your options in CSS Loader are kept. Enable one full theme at a time in CSS Loader.
 - Dependencies:
   - No CSS Loader? A banner offers **Install CSS Loader** from Decky's own store (Decky's prompt again).
@@ -42,7 +42,7 @@ and shows a toast.
 Bump `version` in a plugin's `package.json` and push to `main`, a `claude/*` or an `add-*` branch:
 `.github/workflows/plugin-release.yml` builds it, tags `<folder>-vX.Y.Z` on that commit and publishes
 the zip + `.sha256` (title `<plugin.json name> vX.Y.Z`). Themes work the same way from
-`theme.json` via `nightgrid-release.yml` / `lowpoly-release.yml`; a new theme also needs an entry in
+`theme.json` via `nightgrid-release.yml` / `lowpoly-release.yml` / `dossier-release.yml`; a new theme also needs an entry in
 `releases.THEMES` (release id → folder name). Versions that already have a release are skipped.
 A new plugin needs `plugin.json`, `package.json` and a `package.sh` that leaves one `out/*.zip`.
 

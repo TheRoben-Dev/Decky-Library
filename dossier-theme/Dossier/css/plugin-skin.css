@@ -1,0 +1,38 @@
+/* Dossier — plugin-skin.css  (Plugin skin: Dossier; every tab)
+ * The Decky-Library plugins draw their own UI with the Nightgrid token contract:
+ * var(--ng-data, #00E5FF), var(--ng-glow, 1) and friends, the fallback being their Nightgrid look.
+ * Defining the tokens here re-skins every plugin (Quick Access panels and full pages) while Dossier
+ * is active. Plugin skin = Nightgrid skips this file, and with the theme off nothing is defined, so
+ * the plugins look as they always did. Values only: no plugin markup or layout is touched.
+ */
+:root {
+  --ng-bg-0: var(--dz-ink-0);
+  --ng-bg-1: var(--dz-ink-1);
+  --ng-bg-2: var(--dz-ink-2);
+  --ng-line: var(--dz-rule-faint);
+  --ng-text-0: var(--dz-paper);
+  --ng-text-1: var(--dz-paper-2);
+  --ng-active: var(--dz-paper);
+  --ng-data: var(--dz-paper);
+  --ng-accent: var(--dz-paper-2);
+  --ng-ok: var(--dz-paper);
+  --ng-warn: var(--dz-signal);
+  --ng-danger: var(--dz-signal);
+  --ng-mint: var(--dz-paper-2);
+  --ng-on-fill: var(--dz-ink-0);
+  --ng-radius: 0px;
+  --ng-hairline: 1px solid var(--dz-rule);
+  --ng-font-mono: var(--dz-font-mono);
+  /* Plugin skin switches (plugins default to Nightgrid when these are unset) */
+  --ng-glow: 0;                              /* hairlines replace glow */
+  --ng-lift: 0;                              /* focused tiles don't grow */
+  --ng-primary-hot: var(--dz-signal);        /* focused primary button: the one red mark */
+  --ng-primary-hot-text: var(--dz-paper);
+  --ng-font-display: var(--dz-font-display); /* plugin page titles */
+  --ng-display-size: 26px;
+  --ng-display-weight: 400;
+  --ng-display-tracking: 0;
+  --ng-display-case: none;
+  --ng-font-label: var(--dz-font-mono);      /* Quick Access section labels */
+  --ng-label-weight: 500;
+}

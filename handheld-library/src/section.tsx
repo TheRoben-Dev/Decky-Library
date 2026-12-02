@@ -47,7 +47,7 @@ export function sectionFactory(plugin: string) {
       <PanelSection>
         <PanelSectionRow>
           <Field
-            label={<span style={{ textTransform: "uppercase", letterSpacing: "0.04em", fontSize: "13px", fontWeight: 600 }}>{title}</span>}
+            label={<span style={{ textTransform: "uppercase", letterSpacing: "var(--ng-label-tracking, 0.04em)", fontSize: "13px", fontWeight: "var(--ng-label-weight, 600)" as any, fontFamily: "var(--ng-font-label, inherit)" }}>{title}</span>}
             description={!open && summary ? <span style={{ fontSize: "12px" }}>{summary}</span> : undefined}
             focusable highlightOnFocus onActivate={toggle} onClick={toggle}
             bottomSeparator={open ? "standard" : "none"}

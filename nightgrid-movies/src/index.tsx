@@ -10,7 +10,7 @@ import { sectionFactory } from "./section";
 const Section = sectionFactory("nightgrid-movies");
 
 const note = { fontSize: "12px", lineHeight: "16px", opacity: 0.75, whiteSpace: "normal" as const };
-const warn = { ...note, color: "#FF9F1C", opacity: 1 };
+const warn = { ...note, color: "var(--ng-warn, #FF9F1C)", opacity: 1 };
 
 const MINUTES = [1, 2, 3, 5, 10, 15, 30];
 const styleName = (id: string) => id === "random" ? "Random" : STYLES.find((x) => x.id === id)?.name ?? id;
@@ -83,7 +83,7 @@ function Picker({ s, kind, label, busy, onPick }: {
     data: m.id,
     label: (
       <span style={{ display: "inline-flex", alignItems: "center", gap: "10px" }}>
-        {m.thumb && <img src={m.thumb} style={{ width: "64px", height: "36px", objectFit: "cover", border: "1px solid #1F2633" }} />}
+        {m.thumb && <img src={m.thumb} style={{ width: "64px", height: "36px", objectFit: "cover", border: "1px solid var(--ng-line, #1F2633)" }} />}
         {m.name}
       </span>
     ),
@@ -97,7 +97,7 @@ function Picker({ s, kind, label, busy, onPick }: {
       </PanelSectionRow>
       {cur?.thumb && (
         <PanelSectionRow>
-          <img src={cur.thumb} style={{ width: "100%", aspectRatio: "16 / 9", objectFit: "cover", display: "block", border: "1px solid #1F2633" }} />
+          <img src={cur.thumb} style={{ width: "100%", aspectRatio: "16 / 9", objectFit: "cover", display: "block", border: "1px solid var(--ng-line, #1F2633)" }} />
         </PanelSectionRow>
       )}
       {cur?.about && <PanelSectionRow><div style={note}>{cur.about}</div></PanelSectionRow>}

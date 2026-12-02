@@ -24,7 +24,7 @@ export function Bar({ value, color = C.data }: { value: number; color?: string }
   return (
     <div style={{ height: "4px", background: C.line, width: "100%" }}>
       <div style={{ height: "100%", width: `${Math.max(0, Math.min(100, value * 100))}%`, background: color,
-        boxShadow: `0 0 8px ${color}`, transition: "width 200ms linear" }} />
+        boxShadow: `0 0 calc(8px * var(--ng-glow, 1)) ${color}`, transition: "width 200ms linear" }} />
     </div>
   );
 }
@@ -36,7 +36,7 @@ export const PAGE_CSS = `
 .al-page::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent, ${C.bg0} 70%); pointer-events: none; }
 .al-inner { position: relative; height: 100%; display: flex; flex-direction: column; }
 .al-head { display: flex; align-items: center; gap: 12px; padding: 10px 24px 6px; font-family: ${MONO}; flex-wrap: wrap; }
-.al-head .t { font-size: 18px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.al-head .t { font-family: var(--ng-font-display, inherit); font-size: var(--ng-display-size, 18px); font-weight: var(--ng-display-weight, 700); letter-spacing: var(--ng-display-tracking, .06em); text-transform: var(--ng-display-case, uppercase); }
 .al-head .s { font-size: 12px; color: ${C.text1}; letter-spacing: .08em; text-transform: uppercase; }
 .al-head .tag { font-size: 11px; color: ${C.data}; border: 1px solid ${C.data}; padding: 1px 6px; letter-spacing: .1em; }
 .al-head .grow { flex: 1; }
@@ -45,7 +45,7 @@ export const PAGE_CSS = `
 .al-bar .lbl { font-family: ${MONO}; font-size: 11px; color: ${C.text1}; text-transform: uppercase; letter-spacing: .1em; }
 .al-btn.DialogButton { min-width: 0; width: auto; padding: 6px 14px; border-radius: 0; font-size: 13px; }
 .al-btn.primary.DialogButton { background: ${C.active}; color: ${C.bg0}; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-.al-btn.primary.DialogButton.gpfocus, .al-btn.primary.DialogButton:hover { background: ${C.text0}; }
+.al-btn.primary.DialogButton.gpfocus, .al-btn.primary.DialogButton:hover { background: var(--ng-primary-hot, ${C.text0}); color: var(--ng-primary-hot-text, ${C.bg0}); }
 .al-grid { display: grid; gap: 12px; padding: 0 24px 32px; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
 .al-tile { position: relative; background: ${C.bg1}; border: 1px solid ${C.line}; overflow: hidden; cursor: pointer;
   transition: border-color 80ms linear, transform 80ms linear; display: flex; flex-direction: column; }
@@ -56,7 +56,7 @@ export const PAGE_CSS = `
 .al-tile .name { padding: 6px 8px 2px; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .al-tile .sub { padding: 0 8px 7px; display: flex; gap: 4px; align-items: center; min-height: 18px; font-family: ${MONO}; font-size: 10px; color: ${C.text1};
   white-space: nowrap; overflow: hidden; }
-.al-tile.al-focus { border-color: ${C.active}; transform: scale(1.03); z-index: 2; box-shadow: 0 0 14px color-mix(in srgb, ${C.active} 45%, transparent); }
+.al-tile.al-focus { border-color: ${C.active}; transform: scale(calc(1 + .03 * var(--ng-lift, 1))); z-index: 2; box-shadow: 0 0 calc(14px * var(--ng-glow, 1)) color-mix(in srgb, ${C.active} 45%, transparent); }
 .al-tile .badge { position: absolute; top: 0; right: 0; padding: 2px 6px; font-family: ${MONO}; font-size: 10px; font-weight: 700;
   letter-spacing: .08em; color: ${C.bg0}; background: ${C.ok}; }
 .al-tile .badge.upd { background: ${C.accent}; }
@@ -66,7 +66,7 @@ export const PAGE_CSS = `
 .al-msg.err { color: ${C.warn}; }
 .al-detail { display: flex; align-items: flex-start; gap: 28px; padding: 8px 24px 32px; overflow-y: auto; flex: 1; min-height: 0; }
 .al-detail .cover { flex: 0 0 300px; }
-.al-detail .cover .frame { aspect-ratio: 3 / 4; border: 1px solid ${C.data}; box-shadow: 0 0 18px color-mix(in srgb, ${C.data} 30%, transparent);
+.al-detail .cover .frame { aspect-ratio: 3 / 4; border: 1px solid ${C.data}; box-shadow: 0 0 calc(18px * var(--ng-glow, 1)) color-mix(in srgb, ${C.data} 30%, transparent);
   background: ${C.bg1}; overflow: hidden; position: relative; }
 .al-detail .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .al-detail .info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
@@ -80,7 +80,7 @@ export const PAGE_CSS = `
 .al-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .al-kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; align-items: baseline; }
 .al-signin { display: flex; gap: 32px; padding: 16px 24px; align-items: flex-start; flex-wrap: wrap; overflow-y: auto; }
-.al-qr { background: #fff; padding: 14px; border: 2px solid ${C.data}; box-shadow: 0 0 22px color-mix(in srgb, ${C.data} 40%, transparent); line-height: 0; }
+.al-qr { background: #fff; padding: 14px; border: 2px solid ${C.data}; box-shadow: 0 0 calc(22px * var(--ng-glow, 1)) color-mix(in srgb, ${C.data} 40%, transparent); line-height: 0; }
 .al-qr svg { width: 240px; height: 240px; display: block; }
 .al-steps { flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 1.5; }
 .al-steps ol { margin: 0; padding-left: 20px; color: ${C.text1}; }
@@ -97,6 +97,6 @@ export const PAGE_CSS = `
 .al-shot { flex: 0 0 auto; width: 260px; height: 146px; aspect-ratio: 16 / 9; background: ${C.bg2}; border: 1px solid ${C.line}; overflow: hidden;
   transition: border-color 80ms linear, transform 80ms linear; }
 .al-shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.al-shot.al-focus { border-color: ${C.active}; transform: scale(1.03); box-shadow: 0 0 14px color-mix(in srgb, ${C.active} 45%, transparent); }
+.al-shot.al-focus { border-color: ${C.active}; transform: scale(calc(1 + .03 * var(--ng-lift, 1))); box-shadow: 0 0 calc(14px * var(--ng-glow, 1)) color-mix(in srgb, ${C.active} 45%, transparent); }
 .al-about { font-size: 14px; line-height: 1.55; color: ${C.text0}; opacity: .9; white-space: pre-line; }
 `;

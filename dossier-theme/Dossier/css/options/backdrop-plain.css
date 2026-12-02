@@ -1,0 +1,4 @@
+/* Dossier — options/backdrop-plain.css  (Backdrop: Plain ink) */
+html:root {
+  --dz-backdrop: none;
+}

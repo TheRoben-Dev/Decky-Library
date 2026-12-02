@@ -130,7 +130,7 @@ function Metric({ k, v, unit = "%", warn = 80, bad = 90 }: { k: string; v?: numb
 }
 
 function Dot({ color }: { color: string }) {
-  return <span style={{ display: "inline-block", width: "8px", height: "8px", background: color, marginRight: "8px", boxShadow: `0 0 6px ${color}`, flexShrink: 0 }} />;
+  return <span style={{ display: "inline-block", width: "8px", height: "8px", background: color, marginRight: "8px", boxShadow: `0 0 calc(6px * var(--ng-glow, 1)) ${color}`, flexShrink: 0 }} />;
 }
 
 // ---------------------------------------------------------------- actions

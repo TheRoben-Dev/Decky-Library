@@ -1,6 +1,6 @@
 {
   "name": "storage-sweep",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Finds and clears shader caches, Proton prefixes and workshop files left behind by removed games",
   "type": "module",
   "scripts": {

@@ -1,0 +1,78 @@
+/* Dossier — accents.css  (bigpicture, MainMenu, QuickAccess)
+ * Steam's own colour variables, re-pointed at Dossier tokens on the page root so every
+ * component that reads them (old and new) follows the theme, palettes and custom colors.
+ * Scales are mixed from the tokens with color-mix, so a palette change re-tints all steps.
+ */
+.BasicUI {
+  --color-blue-8: var(--dz-data);
+  --color-progress-bar-foreground: var(--dz-data);
+  --virtualmenu-accent: var(--dz-active);
+  --virtualmenupointer-color: var(--dz-active);
+
+  /* Neutral greys (Steam: navy greys #060a0e … #b8bcbf) → Dossier ink → paper neutrals */
+  --color-greyneutral-1:  var(--dz-bg-0);                                          --color-dull-1:  var(--dz-bg-0);
+  --color-greyneutral-2:  var(--dz-bg-1);                                          --color-dull-2:  var(--dz-bg-1);
+  --color-greyneutral-3:  color-mix(in srgb, var(--dz-bg-2) 60%, var(--dz-bg-1));  --color-dull-3:  color-mix(in srgb, var(--dz-bg-2) 60%, var(--dz-bg-1));
+  --color-greyneutral-4:  var(--dz-bg-2);                                          --color-dull-4:  var(--dz-bg-2);
+  --color-greyneutral-5:  color-mix(in srgb, var(--dz-line) 50%, var(--dz-bg-2));  --color-dull-5:  color-mix(in srgb, var(--dz-line) 50%, var(--dz-bg-2));
+  --color-greyneutral-6:  var(--dz-line);                                          --color-dull-6:  var(--dz-line);
+  --color-greyneutral-7:  color-mix(in srgb, var(--dz-text-1) 20%, var(--dz-line)); --color-dull-7: color-mix(in srgb, var(--dz-text-1) 20%, var(--dz-line));
+  --color-greyneutral-8:  color-mix(in srgb, var(--dz-text-1) 35%, var(--dz-line)); --color-dull-8: color-mix(in srgb, var(--dz-text-1) 35%, var(--dz-line));
+  --color-greyneutral-9:  color-mix(in srgb, var(--dz-text-1) 55%, var(--dz-line)); --color-dull-9: color-mix(in srgb, var(--dz-text-1) 55%, var(--dz-line));
+  --color-greyneutral-10: color-mix(in srgb, var(--dz-text-1) 80%, var(--dz-line)); --color-dull-10: color-mix(in srgb, var(--dz-text-1) 80%, var(--dz-line));
+  --color-greyneutral-11: var(--dz-text-1);                                        --color-dull-11: var(--dz-text-1);
+  --color-greyneutral-12: color-mix(in srgb, var(--dz-text-0) 70%, var(--dz-text-1)); --color-dull-12: color-mix(in srgb, var(--dz-text-0) 70%, var(--dz-text-1));
+
+  /* Accent / blue scale → paper (data). Steam's blue becomes neutral */
+  --color-accent-1:  color-mix(in srgb, var(--dz-data) 5%,  var(--dz-bg-0)); --color-blue-1:  color-mix(in srgb, var(--dz-data) 5%,  var(--dz-bg-0));
+  --color-accent-2:  color-mix(in srgb, var(--dz-data) 8%,  var(--dz-bg-0)); --color-blue-2:  color-mix(in srgb, var(--dz-data) 8%,  var(--dz-bg-0));
+  --color-accent-3:  color-mix(in srgb, var(--dz-data) 12%, var(--dz-bg-0)); --color-blue-3:  color-mix(in srgb, var(--dz-data) 12%, var(--dz-bg-0));
+  --color-accent-4:  color-mix(in srgb, var(--dz-data) 18%, var(--dz-bg-0)); --color-blue-4:  color-mix(in srgb, var(--dz-data) 18%, var(--dz-bg-0));
+  --color-accent-5:  color-mix(in srgb, var(--dz-data) 25%, var(--dz-bg-0)); --color-blue-5:  color-mix(in srgb, var(--dz-data) 25%, var(--dz-bg-0));
+  --color-accent-6:  color-mix(in srgb, var(--dz-data) 34%, var(--dz-bg-0)); --color-blue-6:  color-mix(in srgb, var(--dz-data) 34%, var(--dz-bg-0));
+  --color-accent-7:  color-mix(in srgb, var(--dz-data) 50%, var(--dz-bg-0)); --color-blue-7:  color-mix(in srgb, var(--dz-data) 50%, var(--dz-bg-0));
+  --color-accent-8:  var(--dz-data);
+  --color-accent-9:  color-mix(in srgb, var(--dz-data) 85%, white);          --color-blue-9:  color-mix(in srgb, var(--dz-data) 85%, white);
+  --color-accent-10: color-mix(in srgb, var(--dz-data) 75%, white);          --color-blue-10: color-mix(in srgb, var(--dz-data) 75%, white);
+  --color-accent-11: color-mix(in srgb, var(--dz-data) 60%, white);          --color-blue-11: color-mix(in srgb, var(--dz-data) 60%, white);
+  --color-accent-12: color-mix(in srgb, var(--dz-data) 40%, white);          --color-blue-12: color-mix(in srgb, var(--dz-data) 40%, white);
+
+  /* Green scale → ok (steps 1/2/6 are #00ff00 placeholders in Steam and are left alone) */
+  --color-green-3:  color-mix(in srgb, var(--dz-ok) 12%, var(--dz-bg-0));
+  --color-green-4:  color-mix(in srgb, var(--dz-ok) 18%, var(--dz-bg-0));
+  --color-green-5:  color-mix(in srgb, var(--dz-ok) 25%, var(--dz-bg-0));
+  --color-green-7:  color-mix(in srgb, var(--dz-ok) 50%, var(--dz-bg-0));
+  --color-green-8:  var(--dz-ok);
+  --color-green-9:  color-mix(in srgb, var(--dz-ok) 85%, white);
+  --color-green-10: color-mix(in srgb, var(--dz-ok) 75%, white);
+  --color-green-11: color-mix(in srgb, var(--dz-ok) 60%, white);
+  --color-green-12: color-mix(in srgb, var(--dz-ok) 40%, white);
+}
+
+/* Battery icon (paper): Steam draws the normal state as <rect fill="#59BF40">; low-charge colors stay Steam's */
+.BasicUI svg rect[fill="#59BF40" i] {
+  fill: var(--dz-ok);
+}
+
+/* Friend presence: online → paper 2, in-game → paper (Steam selectors are 0,3,0 and load after) */
+.BasicUI .online .steamavatar_avatarStatus.steamavatar_avatarStatus { background: var(--dz-text-1); }
+.BasicUI .ingame .steamavatar_avatarStatus.steamavatar_avatarStatus { background: var(--dz-ok); }
+.BasicUI .online .personanameandstatus_playerName.personanameandstatus_playerName {
+  color: var(--dz-text-0);
+}
+.BasicUI .online .personanameandstatus_richPresenceLabel.personanameandstatus_richPresenceLabel,
+.BasicUI .online .personanameandstatus_gameName.personanameandstatus_gameName {
+  color: var(--dz-text-1);
+}
+.BasicUI .ingame .personanameandstatus_playerName.personanameandstatus_playerName {
+  color: var(--dz-text-0);
+}
+.BasicUI .ingame .personanameandstatus_richPresenceLabel.personanameandstatus_richPresenceLabel,
+.BasicUI .ingame .personanameandstatus_gameName.personanameandstatus_gameName {
+  color: var(--dz-ok);
+}
+
+/* Achievements progress, download bars etc. that read --color-blue-8 already follow; checkmarks: */
+.BasicUI :is(.networksettings_Checkmark, .customizationsettings_Checkmark) {
+  color: var(--dz-ok);
+}

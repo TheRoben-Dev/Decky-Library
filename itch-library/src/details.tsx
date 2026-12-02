@@ -11,7 +11,7 @@ export const DETAILS_CSS = `
 .il-shots { flex-shrink: 0; position: relative; z-index: 1; display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 8px; scroll-snap-type: x mandatory; }
 .il-shot { flex: 0 0 auto; height: 150px; aspect-ratio: 16 / 9; border: 1px solid ${C.line}; background: ${C.bg1}; scroll-snap-align: start; }
 .il-shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.il-shot.il-focus, .il-shot.gpfocus { border-color: ${C.active}; box-shadow: 0 0 14px color-mix(in srgb, ${C.active} 45%, transparent); }
+.il-shot.il-focus, .il-shot.gpfocus { border-color: ${C.active}; box-shadow: 0 0 calc(14px * var(--ng-glow, 1)) color-mix(in srgb, ${C.active} 45%, transparent); }
 .il-desc { font-size: 14px; line-height: 1.55; color: ${C.text0}; display: flex; flex-direction: column; gap: 8px; }
 .il-desc h3 { margin: 6px 0 0; font-family: ${MONO}; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: ${C.data}; }
 .il-desc p { margin: 0; opacity: .9; }

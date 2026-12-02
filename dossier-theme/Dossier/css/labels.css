@@ -1,0 +1,13 @@
+/* Dossier — labels.css  (bigpicture, MainMenu, QuickAccess)
+ * Colour only: Steam's text case, spacing and sizes are unchanged (the faces live in type.css).
+ * Section labels sit back in paper 3; titles are paper.
+ */
+.BasicUI .DialogControlsSectionHeader,
+.BasicUI .homestorecarousel_Header {
+  color: var(--dz-label);
+}
+.BasicUI .quickaccessmenu_Title,
+.BasicUI .gamepaddialog_GamepadDialogContent .DialogHeader {
+  color: var(--dz-text-0);
+  text-shadow: none;
+}

@@ -20,7 +20,7 @@ import { sectionFactory } from "./section";
 const Section = sectionFactory("proton-picker");
 
 const note = { fontSize: "12px", lineHeight: "16px", opacity: 0.75, whiteSpace: "normal" as const };
-const warn = { ...note, color: "#ffb84d", opacity: 1 };
+const warn = { ...note, color: "var(--ng-warn, #ffb84d)", opacity: 1 };
 const DECK = ["Unknown", "Unsupported", "Playable", "Verified"];
 
 function useController() {

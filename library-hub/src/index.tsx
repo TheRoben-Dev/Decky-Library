@@ -13,8 +13,8 @@ import { sectionFactory } from "./section";
 const Section = sectionFactory("library-hub");
 
 const note = { fontSize: "12px", lineHeight: "16px", opacity: 0.75, whiteSpace: "normal" as const };
-const warn = { ...note, color: "#FF9F1C", opacity: 1 };
-const ok = { ...note, color: "#2BFF88", opacity: 1 };
+const warn = { ...note, color: "var(--ng-warn, #FF9F1C)", opacity: 1 };
+const ok = { ...note, color: "var(--ng-ok, #2BFF88)", opacity: 1 };
 
 const LEGACY_UPDATER = "Nightgrid Updater";
 const CSS_LOADER = "CSS Loader";
@@ -179,7 +179,7 @@ function Content() {
         {s && !s.cssLoader && (
           <>
             <PanelSectionRow>
-              <div style={warn}>CSS Loader isn't installed. The Nightgrid and Lowpoly themes need it.</div>
+              <div style={warn}>CSS Loader isn't installed. The Nightgrid, Lowpoly and Dossier themes need it.</div>
             </PanelSectionRow>
             <PanelSectionRow>
               <ButtonItem layout="below" disabled={busy}

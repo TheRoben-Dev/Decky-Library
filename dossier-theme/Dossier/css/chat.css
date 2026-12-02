@@ -1,0 +1,58 @@
+/* Dossier — chat.css  (QuickAccess + bigpicture)
+ * Friends & Chat. Friends list and chat use classic (mostly unhashed) class names; Steam's rules are
+ * `.GamepadMode …` (0,3,0+) and load after ours on QuickAccess, so selectors double a class to win.
+ */
+/* Chat window */
+.BasicUI .chatWindow {
+  background: var(--dz-bg-0);
+}
+.BasicUI .chatWindow .chatHeader.chatHeader {
+  background: var(--dz-bg-1);
+  border-left: 2px solid var(--dz-text-1);
+  box-shadow: inset 0 -1px 0 var(--dz-line);
+}
+.BasicUI .chatWindow .chatHeader.chatHeader.InGameHeader {
+  border-left-color: var(--dz-text-0);
+}
+.BasicUI .chatWindow .chatEntry > .chatentry_chatEntryControls.chatentry_chatEntryControls {
+  background-color: var(--dz-bg-1);
+  box-shadow: inset 0 1px 0 var(--dz-line);
+}
+.BasicUI .FriendChatTypingNotification {
+  background: linear-gradient(to top, var(--dz-bg-0) 0%, var(--dz-bg-0) 12px, transparent 80%);
+}
+.BasicUI .ChatHistorySelector {
+  background: var(--dz-sel-fill);
+  box-shadow: inset 2px 0 0 var(--dz-active);
+}
+/* Message text: timestamps muted, links in the partner colour */
+.BasicUI .chatWindow .msgText a,
+.BasicUI .chatWindow .msgText a:visited {
+  color: var(--dz-data);
+}
+.BasicUI .chatWindow .speakerTimeStamp {
+  color: var(--dz-text-1);
+}
+
+/* Friends list */
+.BasicUI .GamepadMode.friendlist.gpfocuswithin,
+.BasicUI .GamepadMode .multiChatDialog.gpfocuswithin {
+  background: var(--dz-bg-1);
+}
+.BasicUI :is(.gpfocus .friendGroup .groupName, .friendGroup .groupName.gpfocus) {
+  background: var(--dz-sel-fill);
+}
+.BasicUI .friendGroup .groupName {
+  color: var(--dz-text-1);
+}
+.BasicUI .friendGroup.gameGroup .groupName .groupCount.groupCount { color: var(--dz-ok); }
+.BasicUI .TabPanelHeader .friendListButton.friendListButton:is(.NewChatGroupButton, .AddFriendButton) {
+  background-color: var(--dz-bg-2);
+  border: 1px solid var(--dz-line);
+  border-radius: var(--dz-radius);
+}
+.BasicUI .RightSideButtonContainer :is(.FriendActionsButton, .oneOnOneVoiceChatButton, .inviteAnotherFriendButton) {
+  background-color: var(--dz-bg-2);
+  border-radius: var(--dz-radius);
+}
+.BasicUI .dropTargetBox { border-color: var(--dz-frame); }
