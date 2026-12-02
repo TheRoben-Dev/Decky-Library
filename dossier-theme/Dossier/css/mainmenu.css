@@ -1,0 +1,45 @@
+/* Dossier — mainmenu.css  (MainMenu: the STEAM-button side menu)
+ * An ink panel with a hairline edge and + crosshairs in its corners; the focused row inverts
+ * (paper fill, ink text), the current page carries a 2px paper bar.
+ * Steam's sheets load after CSS Loader's on this page → `.BasicUI` prefix everywhere.
+ * `mainmenu_Item` / `mainmenu_ActiveDot` have two hashes in CSS Loader's translation table and
+ * it injects the newer one, which some Steam builds don't use yet, so the older hash is matched
+ * by substring too (same workaround as Slate; drop it once Steam moves on).
+ */
+.BasicUI .mainmenu_Menu {
+  background-color: var(--dz-bg-0);
+  background-image: var(--dz-ticks);
+  background-position: var(--dz-ticks-pos);
+  background-size: var(--dz-ticks-size);
+  background-repeat: no-repeat;
+  border-right: var(--dz-hairline);
+  border-radius: 0;
+  box-shadow: none;
+}
+.BasicUI :is(.mainmenu_Item, [class*="2w9TpQwxU7vcwaAbf3KGv"]) {
+  color: var(--dz-text-1);
+  border-radius: var(--dz-radius);
+}
+.BasicUI .mainmenu_Menu :is(.mainmenu_Item, [class*="2w9TpQwxU7vcwaAbf3KGv"]):is(.gpfocus, :hover) {
+  color: var(--dz-on-fill) !important;
+  background: var(--dz-active) !important;
+  box-shadow: none;
+}
+.BasicUI :is(.mainmenu_Item, [class*="2w9TpQwxU7vcwaAbf3KGv"]) :is(.mainmenu_ActiveDot, [class*="1uLVHdiiCg78BRnhqLxUID"]) {
+  background: var(--dz-active);
+  border-radius: 0;
+}
+.BasicUI .mainmenu_Menu :is(.mainmenu_Item, [class*="2w9TpQwxU7vcwaAbf3KGv"]):is(.gpfocus, :hover) :is(.mainmenu_ActiveDot, [class*="1uLVHdiiCg78BRnhqLxUID"]) {
+  background: var(--dz-on-fill);
+}
+.BasicUI .mainmenu_RunnningAppSeparator {
+  background: var(--dz-line);
+}
+/* In-game: game submenu column + overlay guides */
+.BasicUI [class*="RAI0lLN8sCtqCMI36rLiB"] { background-color: color-mix(in srgb, var(--dz-bg-0) 94%, transparent); }
+.BasicUI .overlayguides_OverlayGuidesHome .overlayguides_GuideList { background-color: var(--dz-bg-0); }
+.BasicUI .overlayguides_OverlayGuidesHome .overlayguides_GuideListItemBase {
+  background-color: var(--dz-bg-1);
+  border: var(--dz-hairline);
+  border-radius: var(--dz-radius);
+}

@@ -4,7 +4,7 @@ import { FaGamepad } from "react-icons/fa";
 import { Game, iconUrls } from "./steam";
 
 export const note = { fontSize: "12px", lineHeight: "16px", opacity: 0.75, whiteSpace: "normal" as const };
-export const warn = { ...note, color: "#FF9F1C", opacity: 1 };
+export const warn = { ...note, color: "var(--ng-warn, #FF9F1C)", opacity: 1 };
 
 const ICON = 32;
 

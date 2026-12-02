@@ -1,6 +1,6 @@
 {
   "name": "grid-art",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "SteamGridDB artwork for Steam games and shortcuts, in the Nightgrid style",
   "type": "module",
   "scripts": {

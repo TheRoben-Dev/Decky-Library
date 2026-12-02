@@ -1,6 +1,6 @@
 {
   "name": "nightgrid-control",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Nightgrid homelab status and power buttons in Quick Access, using your existing Nightgrid profile",
   "type": "module",
   "scripts": {

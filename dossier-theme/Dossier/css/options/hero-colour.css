@@ -1,0 +1,4 @@
+/* Dossier — options/hero-colour.css  (Hero art: Colour) */
+html:root .BasicUI {
+  --dz-hero-filter: brightness(.5) saturate(.85);
+}

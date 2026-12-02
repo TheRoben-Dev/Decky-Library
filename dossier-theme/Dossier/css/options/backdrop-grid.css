@@ -1,0 +1,4 @@
+/* Dossier — options/backdrop-grid.css  (Backdrop: Grid only) */
+html:root {
+  --dz-backdrop: url("/themes_custom/Dossier/images/grid.png");
+}

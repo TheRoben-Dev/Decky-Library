@@ -1,0 +1,6 @@
+/* Dossier — options/font-body.css  (Font: "Dossier")
+ * Inter for all other UI text. Titles and labels keep their faces (type.css outranks this).
+ * SVG icons are untouched. */
+html body *:not(svg):not(svg *) {
+  font-family: var(--dz-font-body) !important;
+}

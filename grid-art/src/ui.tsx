@@ -27,7 +27,7 @@ export const PAGE_CSS = `
 .ga-page::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent, ${C.bg0} 70%); pointer-events: none; }
 .ga-inner { position: relative; height: 100%; display: flex; flex-direction: column; }
 .ga-head { display: flex; align-items: baseline; gap: 12px; padding: 10px 24px 6px; font-family: ${MONO}; }
-.ga-head .t { font-size: 18px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.ga-head .t { font-family: var(--ng-font-display, inherit); font-size: var(--ng-display-size, 18px); font-weight: var(--ng-display-weight, 700); letter-spacing: var(--ng-display-tracking, .06em); text-transform: var(--ng-display-case, uppercase); }
 .ga-head .s { font-size: 12px; color: ${C.text1}; letter-spacing: .08em; text-transform: uppercase; }
 .ga-head .as { font-size: 12px; color: ${C.text1}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .ga-head .as b { color: ${C.accent}; font-weight: 600; }
@@ -42,7 +42,7 @@ export const PAGE_CSS = `
 .ga-tile img, .ga-tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .ga-tile.contain img, .ga-tile.contain video { object-fit: contain; padding: 8%; box-sizing: border-box;
   background: repeating-conic-gradient(${C.bg2} 0% 25%, ${C.bg1} 0% 50%) 50% / 16px 16px; }
-.ga-tile.ga-focus { border-color: ${C.active}; transform: scale(1.03); z-index: 2; box-shadow: 0 0 14px color-mix(in srgb, ${C.active} 45%, transparent); }
+.ga-tile.ga-focus { border-color: ${C.active}; transform: scale(calc(1 + .03 * var(--ng-lift, 1))); z-index: 2; box-shadow: 0 0 calc(14px * var(--ng-glow, 1)) color-mix(in srgb, ${C.active} 45%, transparent); }
 .ga-tile .meta { position: absolute; left: 0; right: 0; bottom: 0; padding: 3px 6px; font-family: ${MONO}; font-size: 10px;
   color: ${C.text0}; background: color-mix(in srgb, ${C.bg0} 82%, transparent); opacity: 0; transition: opacity 80ms linear;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

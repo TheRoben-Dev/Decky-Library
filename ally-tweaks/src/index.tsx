@@ -19,7 +19,7 @@ const Section = sectionFactory("ally-tweaks");
 import { Light, LightMode, Reactive, Speed } from "./types";
 
 const note = { fontSize: "12px", lineHeight: "16px", opacity: 0.75, whiteSpace: "normal" as const };
-const warn = { ...note, color: "#ffb84d", opacity: 1 };
+const warn = { ...note, color: "var(--ng-warn, #ffb84d)", opacity: 1 };
 
 function useController() {
   const [, force] = useReducer((x: number) => x + 1, 0);
@@ -87,7 +87,7 @@ const PADDLES: Record<string, string> = {
 };
 const LIMITS = [70, 80, 85, 90, 95, 100];
 
-const ACCENT = "#00E5FF"; // Nightgrid cyan
+const ACCENT = "var(--ng-data, #00E5FF)"; // Nightgrid cyan
 
 /** Big, controller-friendly colour picker: the focused swatch gets a thick
  *  Nightgrid-cyan ring, grows, and its name shows under the row; the colour in
@@ -109,8 +109,8 @@ function Swatches({ onPick, hue, sat }: { onPick: (hue: number, sat: number) => 
               style={{
                 width: 34, height: 34, borderRadius: 17, boxSizing: "border-box", padding: 3,
                 border: `3px solid ${f ? ACCENT : on ? "#ffffffcc" : "transparent"}`,
-                boxShadow: f ? `0 0 10px ${ACCENT}` : "none",
-                transform: f ? "scale(1.15)" : "none", transition: "transform 80ms, box-shadow 80ms",
+                boxShadow: f ? `0 0 calc(10px * var(--ng-glow, 1)) ${ACCENT}` : "none",
+                transform: f ? "scale(calc(1 + .15 * var(--ng-lift, 1)))" : "none", transition: "transform 80ms, box-shadow 80ms",
               }}>
               <div style={{ width: "100%", height: "100%", borderRadius: "50%", background: hsl(q.hue, q.saturation),
                 border: "1px solid #ffffff40", boxSizing: "border-box" }} />
@@ -118,7 +118,7 @@ function Swatches({ onPick, hue, sat }: { onPick: (hue: number, sat: number) => 
           );
         })}
       </Focusable>
-      <div style={{ fontSize: 12, lineHeight: "16px", marginTop: 2, color: focus != null ? ACCENT : "#8B98A9" }}>
+      <div style={{ fontSize: 12, lineHeight: "16px", marginTop: 2, color: focus != null ? ACCENT : "var(--ng-text-1, #8B98A9)" }}>
         {focus != null ? `Ⓐ Set ${label}` : `Current: ${label}`}
       </div>
     </PanelSectionRow>

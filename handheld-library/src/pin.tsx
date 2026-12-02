@@ -91,7 +91,7 @@ export function PinPad({ title, hint, error, busy, onSubmit, autoLength = 0, onD
           : auto ? "○".repeat(autoLength)
           : <span style={{ opacity: 0.4, letterSpacing: "normal", fontSize: "13px" }}>4–8 digits</span>}
       </div>
-      {error && <div style={{ color: "#FF6B6B", fontSize: "12px", textAlign: "center" }}>{error}</div>}
+      {error && <div style={{ color: "var(--ng-danger, #FF6B6B)", fontSize: "12px", textAlign: "center" }}>{error}</div>}
       {hint && !error && <div style={{ fontSize: "12px", opacity: 0.7, textAlign: "center" }}>{hint}</div>}
       <Focusable style={{ display: "grid", gridTemplateColumns: "repeat(3, 64px)", gap: "6px" }} flow-children="grid">
         {keys.map((k, i) => (k === "" ? <div key={`blank-${i}`} /> :

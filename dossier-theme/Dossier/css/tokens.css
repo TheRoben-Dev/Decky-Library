@@ -1,0 +1,63 @@
+/* Dossier — tokens.css  (every tab)
+ * Nightgrid · Dossier language, draft 1: "Light, on record."
+ *   Neutrals lead. Ink grounds, paper text, one Signal red used for at most three marks per view.
+ *   Square corners, 1px hairline frames with + crosshairs instead of glow and shadow, 2px for the
+ *   active thing. No cyan, no foreign glyphs. Nothing animates.
+ * Every other file uses only these variables.
+ *
+ * The Decky-Library plugins' skin lives in plugin-skin.css (Plugin skin option).
+ *
+ * Selectors everywhere use CSS Loader's stable class names (module_Class), which it rewrites
+ * to Steam's current hashed classes when it injects.
+ */
+:root {
+  /* Palette (sheet 01) */
+  --dz-ink-0: #050506;        /* ground */
+  --dz-ink-1: #0B0B0D;        /* panels (between ink 0 and ink 2) */
+  --dz-ink-2: #131316;        /* raised, selected row */
+  --dz-rule: #3A3A40;         /* frames, hairlines */
+  --dz-rule-faint: #222226;   /* separators inside a frame */
+  --dz-paper-3: #5E5C58;      /* labels */
+  --dz-paper-2: #9A9893;      /* secondary text */
+  --dz-paper: #ECEAE5;        /* text, inverted active */
+  --dz-signal: #E3263C;       /* ≤ 3 marks per view */
+
+  /* Roles */
+  --dz-bg-0: var(--dz-ink-0);
+  --dz-bg-1: var(--dz-ink-1);
+  --dz-bg-2: var(--dz-ink-2);
+  --dz-line: var(--dz-rule-faint);
+  --dz-frame: var(--dz-rule);
+  --dz-text-0: var(--dz-paper);
+  --dz-text-1: var(--dz-paper-2);
+  --dz-label: color-mix(in srgb, var(--dz-paper-3) 60%, var(--dz-paper-2));  /* paper 3, lifted a step for a 7" screen */
+  --dz-active: var(--dz-paper);           /* focus, selection: paper, 2px */
+  --dz-data: var(--dz-paper);             /* values, counts, bars */
+  --dz-on-fill: var(--dz-ink-0);          /* text on an inverted (paper) fill */
+  --dz-sel-fill: var(--dz-ink-2);
+  --dz-ok: var(--dz-paper);
+  --dz-danger: var(--dz-signal);
+
+  /* Shape */
+  --dz-radius: 0px;
+  --dz-hairline: 1px solid var(--dz-frame);
+  --dz-weight-active: 2px;
+
+  /* + crosshairs on the corners of a frame. A background layer (no extra elements): 9px marks,
+   * inset 4px. Use as `background: var(--dz-ticks), <fill>` with the size/position/repeat vars. */
+  --dz-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M4.5 0v9M0 4.5h9' stroke='%235E5C58' stroke-width='1'/%3E%3C/svg%3E");
+  --dz-ticks: var(--dz-plus), var(--dz-plus), var(--dz-plus), var(--dz-plus);
+  --dz-ticks-pos: left 4px top 4px, right 4px top 4px, left 4px bottom 4px, right 4px bottom 4px;
+  --dz-ticks-size: 9px 9px;
+
+  /* Diagonal hatch: empty space, free storage, disabled or reserved areas */
+  --dz-hatch: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in srgb, var(--dz-paper-3) 38%, transparent) 5px 6px);
+
+  /* Backdrop: one pre-rendered still (tools/render_backdrop.py). Backdrop option swaps it. */
+  --dz-backdrop: url("/themes_custom/Dossier/images/photon.png");
+
+  /* Type (sheet 02). Families are registered in fonts.css. */
+  --dz-font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --dz-font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
+  --dz-font-body: "Inter", "Motiva Sans", system-ui, sans-serif;
+}

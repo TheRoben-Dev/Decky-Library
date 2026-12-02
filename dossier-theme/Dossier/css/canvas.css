@@ -1,0 +1,58 @@
+/* Dossier — canvas.css  (bigpicture)
+ * The ground: one pre-rendered still (images/photon.png, 1920×1080, made by
+ * tools/render_backdrop.py) behind Home, Library and full pages: ink, a faint Nightgrid rule grid,
+ * + crosshairs in the corners, an outlined ghost word at ≤ 5 %, and the photon field (a dot-matrix
+ * sphere struck by a beam, split into rays, one ray in Signal red). It's a background on the page
+ * containers: decoded once, painted once, nothing animated, no overlay element.
+ */
+.BasicUI .gamepadui_BasicHome.gamepadui_OpaqueBackground,
+.BasicUI .gamepadlibrary_GamepadLibrary,
+.BasicUI .gamepadpage_GamepadPage.gamepadpage_DialogBackground,
+.BasicUI .appdetails_ScrollContainer.appdetails_Glassy,
+.BasicUI .gamepadpagedsettings_PagedSettingsDialog {
+  background-color: var(--dz-bg-0);
+  background-image: var(--dz-backdrop);
+  background-size: cover;
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+}
+
+/* Placeholders behind cover art (Steam rgb(14,20,27)): reserved space → hatch */
+.BasicUI .libraryassetimage_Container,
+.BasicUI .libraryassetimage_GreyBackground.libraryassetimage_GreyBackground {
+  background-color: var(--dz-bg-1);
+  background-image: var(--dz-hatch);
+}
+
+/* Game details page: flat ink instead of Steam's blue-grey glass */
+.BasicUI .appdetails_ScrollContainer {
+  background-color: var(--dz-bg-0);
+}
+.BasicUI .basicappdetailssectionstyler_AppDetailsRoot {
+  background: color-mix(in srgb, var(--dz-bg-0) 78%, transparent);
+}
+/* Panels on the game page: hairline frame with + crosshairs in the corners */
+.BasicUI .appdetailssection_AppDetailsSectionContainer.appdetailssection_RightColumnSection,
+.BasicUI .appdetailssection_Highlight,
+.BasicUI .appdetailscommunityfeed_CommunityItem,
+.BasicUI .appdetailsgameinfopanel_DeckVerifiedInfo,
+.BasicUI .recentlycompleted_RecentlyCompletedItem {
+  background-color: var(--dz-bg-1);
+  background-image: var(--dz-ticks);
+  background-position: var(--dz-ticks-pos);
+  background-size: var(--dz-ticks-size);
+  background-repeat: no-repeat;
+  border: var(--dz-hairline);
+  border-radius: var(--dz-radius);
+  box-shadow: none;
+}
+
+/* Home store rows (Trending among friends …) */
+.BasicUI .homestorecarousel_StoreCarouselCtn .gamecapsule_GameCapsule {
+  background: var(--dz-bg-1);
+  border-radius: var(--dz-radius);
+  box-shadow: inset 0 0 0 1px var(--dz-line);
+}
+.BasicUI .homestorecarousel_StoreCarouselCtn .gamecapsule_BottomBar {
+  background: var(--dz-bg-2);
+}
