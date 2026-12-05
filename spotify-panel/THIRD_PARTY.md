@@ -1,5 +1,12 @@
 # Third-party software
 
+## Spotify Soloist (not included)
+
+Spotify's headless player. It is not part of this plugin and must not be redistributed: the plugin
+downloads it from Spotify (https://soloist-builds.spotifycdn.com) on the user's request and runs it
+with the user's own API key, under Spotify's terms. See
+https://developer.spotify.com/documentation/soloist/reference/downloads-and-updates
+
 ## go-librespot 0.10.7 (bin/go-librespot)
 
 Open-source Spotify Connect client by devgianlu and contributors, licensed under the GNU General
