@@ -23,7 +23,7 @@ import { Qr } from "./qr";
 import { sectionFactory } from "./section";
 
 const Section = sectionFactory("spotify-panel");
-const VERSION = "0.1.0";
+const VERSION = "0.1.1";
 const LIBRESPOT = "go-librespot 0.10.7";
 
 // ---------------------------------------------------------------- Dossier tokens
@@ -230,7 +230,7 @@ function SignIn() {
             </div>
           </Frame>
         </Row>
-        <Row><ButtonItem layout="below" onClick={start}>Sign in with phone</ButtonItem></Row>
+        <Row><ButtonItem layout="below" bottomSeparator="none" onClick={start}>Sign in with phone</ButtonItem></Row>
         {err && <Note tone="signal">{err}</Note>}
       </>
     );
@@ -252,7 +252,7 @@ function SignIn() {
           )}
         </Frame>
       </Row>
-      <Row><ButtonItem layout="below" onClick={cancel}>Cancel</ButtonItem></Row>
+      <Row><ButtonItem layout="below" bottomSeparator="none" onClick={cancel}>Cancel</ButtonItem></Row>
     </>
   );
 }
@@ -377,9 +377,9 @@ function Idle() {
           <Tag>Standing by</Tag>
           {np && active ? (
             <>
-              <div style={{ ...label, marginTop: "10px" }}>Playing on {active.name}</div>
-              <div style={{ fontFamily: SERIF, fontSize: "19px", lineHeight: "22px", color: C.paper, marginTop: "4px" }}>{np.track_name}</div>
-              <div style={{ ...mono, fontSize: "11px", color: C.paper2, marginTop: "2px" }}>{np.artist_name}</div>
+              <div style={{ ...label, marginTop: "10px" }}>{np.playing && !np.paused ? "Playing" : "Paused"} on {active.name}</div>
+              {np.track_name && <div style={{ fontFamily: SERIF, fontSize: "19px", lineHeight: "22px", color: C.paper, marginTop: "4px" }}>{np.track_name}</div>}
+              {np.artist_name && <div style={{ ...mono, fontSize: "11px", color: C.paper2, marginTop: "2px" }}>{np.artist_name}</div>}
             </>
           ) : (
             <div style={{ ...note, marginTop: "8px" }}>
@@ -391,7 +391,7 @@ function Idle() {
       </Row>
       {np && active && self && (
         <Row>
-          <ButtonItem layout="below" onClick={async () => { fail("Couldn't move playback", await be.transfer(self)); }}>
+          <ButtonItem layout="below" bottomSeparator="none" onClick={async () => { fail("Couldn't move playback", await be.transfer(self)); }}>
             Play it here
           </ButtonItem>
         </Row>
@@ -411,7 +411,7 @@ function Off() {
           </div>
         </Frame>
       </Row>
-      <Row><ButtonItem layout="below" onClick={async () => { fail("Couldn't start", await be.power(true)); load(); }}>Start</ButtonItem></Row>
+      <Row><ButtonItem layout="below" bottomSeparator="none" onClick={async () => { fail("Couldn't start", await be.power(true)); load(); }}>Start</ButtonItem></Row>
     </>
   );
 }
@@ -434,7 +434,7 @@ function Entry({ item, shuffle }: { item: Item; shuffle: boolean }) {
   const go = () => { if (M.busy !== item.uri) playUri(item.uri, item.name, shuffle); };
   return (
     <Row>
-      <Field focusable highlightOnFocus onActivate={go} onClick={go} bottomSeparator="none" padding="compact"
+      <Field focusable highlightOnFocus onActivate={go} onClick={go} bottomSeparator="none"
         label={
           <div style={{ display: "flex", alignItems: "center", gap: "10px", minWidth: 0 }}>
             <Art src={item.image} size={34} />
@@ -470,9 +470,9 @@ function LibList({ kind, extra }: { kind: "playlists" | "albums" | "artists"; ex
           : items.length === 0 ? <Note>Nothing saved here yet.</Note>
             : items.slice(0, n).map((it) => <Entry key={it.uri} item={it} shuffle={shuffle} />)}
       {items && items.length > n && (
-        <Row><ButtonItem layout="below" onClick={() => setN(n + SHOW)}>Show more ({items.length - n})</ButtonItem></Row>
+        <Row><ButtonItem layout="below" bottomSeparator="none" onClick={() => setN(n + SHOW)}>Show more ({items.length - n})</ButtonItem></Row>
       )}
-      {items && <Row><ButtonItem layout="below" onClick={() => openLib(kind, true)}>Refresh</ButtonItem></Row>}
+      {items && <Row><ButtonItem layout="below" bottomSeparator="none" onClick={() => openLib(kind, true)}>Refresh</ButtonItem></Row>}
     </>
   );
 }
@@ -529,7 +529,7 @@ function NameField() {
   return (
     <>
       <Row><TextField label="Speaker name" description={`Empty uses "${M.deviceName}"`} value={v} onChange={(e) => setV(e.target.value)} /></Row>
-      {v !== M.prefs.deviceName && <Row><ButtonItem layout="below" onClick={save}>Save name</ButtonItem></Row>}
+      {v !== M.prefs.deviceName && <Row><ButtonItem layout="below" bottomSeparator="none" onClick={save}>Save name</ButtonItem></Row>}
     </>
   );
 }
@@ -562,7 +562,7 @@ function Settings() {
       <NameField />
       {m.summary.account && (
         <Row>
-          <ButtonItem layout="below" onClick={async () => {
+          <ButtonItem layout="below" bottomSeparator="none" onClick={async () => {
             if (!fail("Couldn't sign out", await be.signOut())) return;
             M.status = null; M.devices = null; M.libs = {}; M.liked = {};
             await load();

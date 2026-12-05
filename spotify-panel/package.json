@@ -1,6 +1,6 @@
 {
   "name": "spotify-panel",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Spotify in Quick Access: this handheld becomes a Spotify Connect speaker, with now playing, controls and your library, Dossier-styled",
   "type": "module",
   "scripts": {

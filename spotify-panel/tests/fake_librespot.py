@@ -68,10 +68,16 @@ async def handle(reader, writer):
     elif not signed(): code = 204
     elif path == "/status": out = status()
     elif path == "/connect/devices": out = {"active_device_id": "self123", "devices": [], "now_playing": None}
+    elif path == "/player/pause": S["paused"] = True; S["pauses"] = S.get("pauses", 0) + 1; await push("paused")
     elif path == "/player/playpause": S["paused"] = not S["paused"]; await push("paused" if S["paused"] else "playing")
     elif path == "/player/volume" and method == "POST": S["volume"] = data["volume"]; await push("volume", {"value": data["volume"], "max": 100})
     elif path == "/player/shuffle_context": S["shuffle"] = data["shuffle_context"]; await push("shuffle_context")
-    elif path == "/player/play": await push("metadata", {"uri": "spotify:track:t2", "name": "Next"})
+    elif path == "/player/play":
+        if os.environ.get("FAKE_REFUSE"):
+            for _ in range(5):
+                await push("playback_error", {"stage": "load", "kind": "unknown", "unplayable": True, "message": "aes key code 1"})
+        else:
+            await push("metadata", {"uri": "spotify:track:t2", "name": "Next"})
     elif path.startswith("/library/playlists"): out = {"total": 1, "offset": 0, "limit": 200, "items": [{"uri": "spotify:playlist:abc", "name": "Mix", "length": 3, "folder": ["F"]}]}
     elif path.startswith("/library/liked"):
         out = {"items": [{"uri": "spotify:track:t1", "liked": True}]} if method == "GET" else None
