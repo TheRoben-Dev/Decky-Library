@@ -1,4 +1,4 @@
-"""Runs go-librespot (the Spotify Connect receiver) and talks to its local API.
+"""Runs go-librespot as the library helper (Soloist plays the audio) and talks to its local API.
 
 The daemon only runs while it is useful: when signed in (and autostart is on, or the panel
 started it), or while the sign-in screen waits for a spotify.com/pair approval. Events come
@@ -46,10 +46,6 @@ def child_env(home: str) -> dict:
     env["HOME"] = home
     env.setdefault("XDG_RUNTIME_DIR", f"/run/user/{uid}")
     return env
-
-
-def pulse_socket(env: dict) -> str:
-    return "unix:" + os.path.join(env["XDG_RUNTIME_DIR"], "pulse", "native")
 
 
 class Daemon:
@@ -182,7 +178,7 @@ class Daemon:
         os.makedirs(self.config_dir, mode=0o700, exist_ok=True)
         env = child_env(self.home)
         self.port = free_port()
-        cfg = config.render(self.prefs, self.port, pulse_socket(env))
+        cfg = config.render(self.port)
         with open(os.path.join(self.config_dir, "config.yml"), "w") as f:
             f.write(cfg)
         try:

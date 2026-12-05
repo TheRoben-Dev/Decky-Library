@@ -6,13 +6,10 @@ import socket
 DEFAULTS = {
     "autostart": True,       # start the receiver when Decky loads (only once signed in)
     "deviceName": "",        # "" = detected from the hardware
-    "bitrate": 320,          # 96 / 160 / 320 kbps
-    "normalise": True,       # Spotify's loudness normalisation
     "toasts": True,          # pop-up on track change while Quick Access is closed
     "pauseOnSleep": True,    # pause before the device suspends
     "colourArt": False,      # Dossier shows cover art in mono unless this is on
 }
-BITRATES = (96, 160, 320)
 
 
 def detect_name() -> str:
@@ -39,9 +36,7 @@ def clean_prefs(raw: dict) -> dict:
     for k, v in (raw or {}).items():
         if k not in DEFAULTS:
             continue
-        if k == "bitrate":
-            v = int(v) if int(v) in BITRATES else DEFAULTS["bitrate"]
-        elif k == "deviceName":
+        if k == "deviceName":
             v = " ".join(str(v).split())[:40]
         else:
             v = bool(v)
@@ -58,6 +53,7 @@ def load_prefs(path: str) -> dict:
 
 
 def save_prefs(path: str, prefs: dict) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
     tmp = path + ".tmp"
     with open(tmp, "w") as f:
         json.dump(prefs, f, indent=1)
@@ -69,25 +65,21 @@ def yaml_str(s: str) -> str:
     return json.dumps(s)
 
 
-def render(prefs: dict, port: int, pulse_socket: str) -> str:
-    """config.yml for one daemon run. Credentials come from state.json once signed in;
-    until then device_auth shows a spotify.com/pair code over the API."""
-    name = prefs["deviceName"] or detect_name()
+def render(port: int) -> str:
+    """config.yml for the library helper: go-librespot signed in as the user, used only for what
+    Soloist can't do (library lists, Liked Songs, the Connect device list). It registers as an
+    OBSERVER device, so Spotify doesn't offer it as a speaker, and never opens audio."""
     lines = [
         "# Written by Spotify Panel on every start; edits here are overwritten.",
         "log_level: info",
-        "log_disable_timestamp: false",
-        f"device_name: {yaml_str(name)}",
-        "device_type: game_console",
-        "audio_backend: pulseaudio",
-        f"audio_backend_runtime_socket: {yaml_str(pulse_socket)}",
-        f"bitrate: {int(prefs['bitrate'])}",
+        'device_name: "Spotify Panel library"',
+        "device_type: observer",
+        "audio_backend: pipe",
+        'audio_output_pipe: "/dev/null"',
         "volume_steps: 100",
-        "initial_volume: 60",
-        f"normalisation_disabled: {'false' if prefs['normalise'] else 'true'}",
-        "external_volume: false",
         "mpris_enabled: false",
         "zeroconf_enabled: false",
+        "disable_autoplay: true",
         "credentials:",
         "  type: device_auth",
         "cache:",

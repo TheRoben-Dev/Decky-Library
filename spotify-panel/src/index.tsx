@@ -10,7 +10,7 @@
  * theme can still re-skin it. Nothing animates.
  */
 import {
-  ButtonItem, DialogButton, DropdownItem, Field, Focusable, PanelSection, PanelSectionRow, SliderField, TextField, ToggleField,
+  ButtonItem, DialogButton, Field, Focusable, PanelSection, PanelSectionRow, SliderField, TextField, ToggleField,
 } from "@decky/ui";
 import { addEventListener, definePlugin, removeEventListener, toaster, useQuickAccessVisible } from "@decky/api";
 import { CSSProperties, ReactNode, useEffect, useRef, useState } from "react";
@@ -23,8 +23,9 @@ import { Qr } from "./qr";
 import { sectionFactory } from "./section";
 
 const Section = sectionFactory("spotify-panel");
-const VERSION = "0.1.1";
+const VERSION = "0.2.0";
 const LIBRESPOT = "go-librespot 0.10.7";
+const KEY_FILE = "~/homebrew/settings/Spotify Panel/soloist.key";
 
 // ---------------------------------------------------------------- Dossier tokens
 
@@ -52,7 +53,7 @@ const ticks = `var(--dz-ticks, ${PLUS}, ${PLUS}, ${PLUS}, ${PLUS})`;
 const ticksPos = "var(--dz-ticks-pos, left 4px top 4px, right 4px top 4px, left 4px bottom 4px, right 4px bottom 4px)";
 
 /** A record: hairline frame with "+" crosshairs in the corners, optionally hatched (nothing on it). */
-function Frame({ children, hatched, pad = 12 }: { children: ReactNode; hatched?: boolean; pad?: number }) {
+function Frame({ children, hatched, pad = 14 }: { children: ReactNode; hatched?: boolean; pad?: number }) {
   return (
     <div style={{
       border: `1px solid ${C.rule}`, padding: `${pad}px ${pad + 2}px`,
@@ -101,7 +102,7 @@ function clock(ms: number): string {
 
 // ---------------------------------------------------------------- module state
 // Steam remounts the panel whenever Quick Access opens, so state lives here and the backend
-// pushes changes (sp_update events from go-librespot's event stream; nothing polls).
+// pushes changes (sp_update events from Soloist's WebSocket and the helper's; nothing polls).
 
 interface Model {
   loaded: boolean;
@@ -111,6 +112,7 @@ interface Model {
   statusAt: number;
   devices: Devices | null;
   deviceName: string;
+  keyPage: string;
   liked: Record<string, boolean>;
   libs: Partial<Record<"playlists" | "albums" | "artists", Item[] | "loading" | { error: string }>>;
   busy: string | null;
@@ -118,9 +120,13 @@ interface Model {
 
 const M: Model = {
   loaded: false,
-  summary: { account: null, running: false, signingIn: false, error: null },
-  prefs: { autostart: true, deviceName: "", bitrate: 320, normalise: true, toasts: true, pauseOnSleep: true, colourArt: false },
-  status: null, statusAt: 0, devices: null, deviceName: "", liked: {}, libs: {}, busy: null,
+  summary: {
+    hasKey: false, installed: false, download: null, running: false, paired: false, pairedBefore: false,
+    account: null, helper: false, signingIn: false, error: null, libraryError: null,
+  },
+  prefs: { autostart: true, deviceName: "", toasts: true, pauseOnSleep: true, colourArt: false },
+  status: null, statusAt: 0, devices: null, deviceName: "", keyPage: "https://developer.spotify.com/dashboard/soloist",
+  liked: {}, libs: {}, busy: null,
 };
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((f) => f());
@@ -138,8 +144,9 @@ function useModel(): Model {
 async function load() {
   const r = await be.getState();
   if (!r.ok) { M.summary = { ...M.summary, error: r.error }; emit(); return; }
-  M.summary = { account: r.account, running: r.running, signingIn: r.signingIn, error: r.error };
-  M.prefs = r.prefs; M.status = r.status; M.statusAt = Date.now(); M.devices = r.devices; M.deviceName = r.deviceName;
+  const { prefs, status, devices, deviceName, keyPage, downloadsPage: _d, ok: _o, ...summary } = r;
+  M.summary = summary as Summary;
+  M.prefs = prefs; M.status = status; M.statusAt = Date.now(); M.devices = devices; M.deviceName = deviceName; M.keyPage = keyPage;
   M.loaded = true;
   emit();
 }
@@ -149,14 +156,14 @@ function fail(title: string, r: { ok: boolean }) {
   return r.ok;
 }
 
-async function act(a: be.Action, v?: number | boolean | null) {
+async function act(a: be.Action, v?: number | boolean | string | null) {
   fail("Spotify", await be.player(a, v ?? null));
 }
 
 async function checkLiked(uri: string | undefined) {
   if (!uri || uri in M.liked) return;
   const r = await be.liked(uri);
-  if (r.ok) { M.liked[uri] = r.liked; emit(); }
+  if (r.ok && r.liked !== null) { M.liked[uri] = r.liked; emit(); }
 }
 
 async function toggleLike(uri: string) {
@@ -196,7 +203,7 @@ function SignIn() {
       if (!live) return;
       if (!r.ok) { setErr(r.error); return; }
       if (r.account) {
-        toaster.toast({ title: "Spotify", body: `Signed in. Pick ${M.deviceName || "this device"} in Spotify on any device.` });
+        toaster.toast({ title: "Spotify", body: "Signed in. Your library is here now." });
         await load();
         return;
       }
@@ -220,17 +227,13 @@ function SignIn() {
       <>
         <Row>
           <Frame hatched>
-            <Tag>Not signed in</Tag>
-            <div style={{ fontFamily: SERIF, fontSize: "22px", lineHeight: "26px", color: C.paper, margin: "8px 0 6px" }}>
-              Your music, on record.
-            </div>
-            <div style={note}>
-              Sign in once with your phone. {M.deviceName || "This device"} then shows up as a speaker in Spotify
-              everywhere, and keeps playing while you game. Needs Spotify Premium.
+            <Tag>Library not linked</Tag>
+            <div style={{ ...note, marginTop: "8px" }}>
+              Link your account once with your phone to see Liked Songs, playlists, albums and artists here.
             </div>
           </Frame>
         </Row>
-        <Row><ButtonItem layout="below" bottomSeparator="none" onClick={start}>Sign in with phone</ButtonItem></Row>
+        <Row><ButtonItem layout="below" bottomSeparator="none" onClick={start}>Link with phone</ButtonItem></Row>
         {err && <Note tone="signal">{err}</Note>}
       </>
     );
@@ -294,7 +297,7 @@ function Transport({ s }: { s: Status }) {
       <DialogButton style={{ ...btn, flex: 1.4 }} onClick={() => act("playpause")}>{playing ? <FaPause size={14} /> : <FaPlay size={14} />}</DialogButton>
       <DialogButton style={btn} onClick={() => act("next")}><FaStepForward size={13} /></DialogButton>
       <DialogButton style={on(s.repeat_context || s.repeat_track)}
-        onClick={() => s.repeat_track ? act("repeat_track", false) : s.repeat_context ? act("repeat_track", true).then(() => act("repeat", false)) : act("repeat", true)}>
+        onClick={() => act("repeat", s.repeat_track ? "off" : s.repeat_context ? "track" : "context")}>
         <span style={{ position: "relative", display: "inline-flex" }}>
           <FaRedo size={13} />
           {s.repeat_track && <span style={{ ...mono, fontSize: "8px", position: "absolute", right: "-7px", top: "-5px" }}>1</span>}
@@ -355,47 +358,52 @@ function NowPlaying({ s }: { s: Status }) {
         </Frame>
       </Row>
       <Row><Transport s={s} /></Row>
-      <Row>
+      {M.summary.account && M.summary.helper && <Row>
         <Field label={liked ? "In Liked Songs" : "Add to Liked Songs"} focusable highlightOnFocus
           onActivate={() => toggleLike(tr.uri)} onClick={() => toggleLike(tr.uri)} bottomSeparator="none">
           {liked ? <FaHeart color={C.signal} /> : <FaRegHeart color={C.paper2} />}
         </Field>
-      </Row>
+      </Row>}
       <Row><Volume s={s} /></Row>
     </>
   );
 }
 
+/** The Connect device that isn't this one and is playing (from the library helper's device list). */
+function elsewhere() {
+  const d = M.devices;
+  if (!d?.now_playing) return null;
+  const active = d.devices.find((x) => x.id === d.active_device_id && !x.is_self && x.name !== (M.status?.device_name || M.deviceName));
+  return active ? { np: d.now_playing, device: active } : null;
+}
+
 function Idle() {
-  const np = M.devices?.now_playing;
-  const self = M.status?.device_id;
-  const active = M.devices?.devices.find((d) => d.id === M.devices?.active_device_id && !d.is_self);
+  const away = elsewhere();
+  const name = M.status?.device_name || M.deviceName;
   return (
     <>
       <Row>
         <Frame hatched>
           <Tag>Standing by</Tag>
-          {np && active ? (
+          {away ? (
             <>
-              <div style={{ ...label, marginTop: "10px" }}>{np.playing && !np.paused ? "Playing" : "Paused"} on {active.name}</div>
-              {np.track_name && <div style={{ fontFamily: SERIF, fontSize: "19px", lineHeight: "22px", color: C.paper, marginTop: "4px" }}>{np.track_name}</div>}
-              {np.artist_name && <div style={{ ...mono, fontSize: "11px", color: C.paper2, marginTop: "2px" }}>{np.artist_name}</div>}
+              <div style={{ ...label, marginTop: "10px" }}>{away.np.playing && !away.np.paused ? "Playing" : "Paused"} on {away.device.name}</div>
+              {away.np.track_name && <div style={{ fontFamily: SERIF, fontSize: "19px", lineHeight: "22px", color: C.paper, marginTop: "4px" }}>{away.np.track_name}</div>}
+              {away.np.artist_name && <div style={{ ...mono, fontSize: "11px", color: C.paper2, marginTop: "2px" }}>{away.np.artist_name}</div>}
             </>
           ) : (
             <div style={{ ...note, marginTop: "8px" }}>
-              Nothing playing here. Pick <span style={{ color: C.paper }}>{M.status?.device_name ?? M.deviceName}</span> in
-              Spotify on your phone or PC, or start something below.
+              Nothing playing here. Pick <span style={{ color: C.paper }}>{name}</span> in Spotify on your phone or PC, or
+              start something below.
             </div>
           )}
         </Frame>
       </Row>
-      {np && active && self && (
-        <Row>
-          <ButtonItem layout="below" bottomSeparator="none" onClick={async () => { fail("Couldn't move playback", await be.transfer(self)); }}>
-            Play it here
-          </ButtonItem>
-        </Row>
-      )}
+      <Row>
+        <ButtonItem layout="below" bottomSeparator="none" onClick={async () => { fail("Couldn't move playback", await be.transfer("here")); }}>
+          Play it here
+        </ButtonItem>
+      </Row>
     </>
   );
 }
@@ -406,9 +414,7 @@ function Off() {
       <Row>
         <Frame hatched>
           <Tag>Receiver off</Tag>
-          <div style={{ ...note, marginTop: "8px" }}>
-            Signed in as <span style={{ ...mono, color: C.paper }}>{M.summary.account}</span>. Start the receiver to play here.
-          </div>
+          <div style={{ ...note, marginTop: "8px" }}>Start the receiver to play here.</div>
         </Frame>
       </Row>
       <Row><ButtonItem layout="below" bottomSeparator="none" onClick={async () => { fail("Couldn't start", await be.power(true)); load(); }}>Start</ButtonItem></Row>
@@ -416,13 +422,118 @@ function Off() {
   );
 }
 
+function Step({ n, of, title, children }: { n: number; of: number; title: string; children: ReactNode }) {
+  return (
+    <Row>
+      <Frame>
+        <div style={{ display: "flex", justifyContent: "space-between" }}>
+          <Tag>Setup</Tag><span style={label}>{String(n).padStart(2, "0")} / {String(of).padStart(2, "0")}</span>
+        </div>
+        <div style={{ fontFamily: SERIF, fontSize: "21px", lineHeight: "25px", color: C.paper, margin: "8px 0 6px" }}>{title}</div>
+        {children}
+      </Frame>
+    </Row>
+  );
+}
+
+function KeyEntry({ onDone }: { onDone?: () => void }) {
+  const [v, setV] = useState("");
+  const [err, setErr] = useState<string | null>(null);
+  const save = async () => {
+    const r = await be.setKey(v);
+    if (!r.ok) { setErr(r.error); return; }
+    setV(""); setErr(null); onDone?.(); load();
+  };
+  const fromFile = async () => {
+    const r = await be.reloadKey();
+    if (!r.ok) setErr(r.error);
+    else if (!r.hasKey) setErr(`No valid key in ${KEY_FILE}`);
+    else { setErr(null); onDone?.(); load(); }
+  };
+  return (
+    <>
+      <Row><TextField label="Soloist API key" bIsPassword value={v} onChange={(e) => setV(e.target.value)} /></Row>
+      <Row>
+        <Focusable flow-children="horizontal" style={{ display: "flex", gap: "6px" }}>
+          <DialogButton style={{ ...btn, flex: 1 }} disabled={v.trim().length < 16} onClick={save}>Save key</DialogButton>
+          <DialogButton style={{ ...btn, flex: 1 }} onClick={fromFile}>Load from file</DialogButton>
+        </Focusable>
+      </Row>
+      {err && <Note tone="signal">{err}</Note>}
+    </>
+  );
+}
+
+function Setup() {
+  const s = M.summary;
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    if (!(s.running && !s.paired)) { setSlow(false); return; }
+    const t = setTimeout(() => setSlow(true), 60000);
+    return () => clearTimeout(t);
+  }, [s.running, s.paired]);
+
+  if (!s.hasKey) {
+    return (
+      <>
+        <Step n={1} of={3} title="Your Soloist key">
+          <div style={note}>
+            Spotify's own player (Soloist) needs a free key from your Spotify developer account. Scan to open the
+            page, sign in with your Premium account, create the key and copy it.
+          </div>
+          <div style={{ display: "flex", justifyContent: "center", margin: "12px 0 4px" }}><Qr text={M.keyPage} size={132} /></div>
+          <div style={{ ...label, textAlign: "center", letterSpacing: "0.04em", textTransform: "none", overflowWrap: "anywhere" }}>developer.spotify.com/dashboard/soloist</div>
+        </Step>
+        <KeyEntry />
+        <Note>Typing it is slow? Save it as {KEY_FILE} and press Load from file.</Note>
+      </>
+    );
+  }
+  if (!s.installed || s.download) {
+    const d = s.download;
+    const pct = d && d.total ? Math.round((d.done / d.total) * 100) : null;
+    return (
+      <>
+        <Step n={2} of={3} title="Get Spotify's player">
+          <div style={note}>
+            Downloads Soloist straight from Spotify ({"soloist-builds.spotifycdn.com"}). It updates itself before each
+            build expires.
+          </div>
+          {d && <div style={{ ...mono, fontSize: "11px", color: C.paper, marginTop: "8px" }}>Downloading{pct !== null ? ` ${pct} %` : "…"}</div>}
+        </Step>
+        {!d && <Row><ButtonItem layout="below" bottomSeparator="none" onClick={async () => { fail("Spotify", await be.installPlayer()); load(); }}>Download from Spotify</ButtonItem></Row>}
+      </>
+    );
+  }
+  return (
+    <>
+      <Step n={3} of={3} title="Pick it in Spotify">
+        <div style={note}>
+          On your phone, on the same Wi-Fi: open Spotify, tap the devices icon and pick{" "}
+          <span style={{ color: C.paper }}>{M.deviceName}</span>. That pairs it for good.
+        </div>
+        <div style={{ ...label, marginTop: "10px" }}><Tag live>Waiting for Spotify</Tag></div>
+      </Step>
+      {slow && (
+        <Note>
+          Not in the list? The phone must be on the same network (not a guest network). If it still doesn't show, the
+          firewall may block discovery: run sudo firewall-cmd --permanent --add-service=mdns, then reload it.
+        </Note>
+      )}
+    </>
+  );
+}
+
 function Header() {
   const m = useModel();
   if (!m.loaded) return <Note>Loading…</Note>;
+  const s = m.summary;
+  const ready = s.hasKey && s.installed && !s.download;
   return (
     <>
-      {!m.summary.account ? <SignIn /> : !m.summary.running ? <Off /> : m.status?.track && !m.status.stopped ? <NowPlaying s={m.status} /> : <Idle />}
-      {m.summary.error && m.summary.account && <Note tone="signal">{m.summary.error}</Note>}
+      {!ready ? <Setup /> : !s.running ? <Off /> : !s.paired ? <Setup />
+        : m.status?.track && !m.status.stopped && m.status.active ? <NowPlaying s={m.status} /> : <Idle />}
+      {s.error && <Note tone="signal">{s.error}</Note>}
     </>
   );
 }
@@ -479,8 +590,10 @@ function LibList({ kind, extra }: { kind: "playlists" | "albums" | "artists"; ex
 
 function Library() {
   const m = useModel();
-  if (!m.summary.account || !m.summary.running || !m.status) return null;
-  const liked: Item = { uri: `spotify:user:${m.status.username}:collection`, name: "Liked Songs", sub: "Your saved tracks" };
+  const s = m.summary;
+  if (!s.paired) return null;
+  if (!s.account) return <Section id="playlists" title="Library" defaultOpen summary="Not linked"><SignIn /></Section>;
+  const liked: Item = { uri: `spotify:user:${s.account}:collection`, name: "Liked Songs", sub: "Your saved tracks" };
   const count = (k: "playlists" | "albums" | "artists") => { const l = m.libs[k]; return Array.isArray(l) ? `${l.length}` : "Open to load"; };
   return (
     <>
@@ -495,22 +608,26 @@ function Library() {
 
 function DevicesSection() {
   const m = useModel();
-  if (!m.summary.account || !m.summary.running || !m.devices) return null;
-  const list = m.devices.devices.filter((d) => !d.is_offline);
-  const active = list.find((d) => d.id === m.devices!.active_device_id);
+  if (!m.summary.paired || !m.summary.account || !m.devices) return null;
+  const here = m.status?.device_name || m.deviceName;
+  // is_self is the hidden library helper; this handheld's speaker is the Soloist device with our name.
+  const list = m.devices.devices.filter((d) => !d.is_offline && !d.is_self);
+  const activeId = m.devices.active_device_id;
+  const active = list.find((d) => d.id === activeId);
   return (
-    <Section id="devices" title="Devices" summary={active ? `Playing on ${active.is_self ? "this device" : active.name}` : `${list.length} online`}>
+    <Section id="devices" title="Devices" summary={active ? `Playing on ${active.name === here ? "this device" : active.name}` : `${list.length} online`}>
       {list.map((d) => {
-        const can = d.can_transfer && d.id !== m.devices!.active_device_id;
-        const go = () => { if (can) be.transfer(d.id).then((r) => fail("Couldn't move playback", r)); };
+        const mine = d.name === here;
+        const can = (d.can_transfer || mine) && d.id !== activeId;
+        const go = () => { if (can) be.transfer(mine ? "here" : d.id).then((r) => fail("Couldn't move playback", r)); };
         return (
-        <Row key={d.id}>
-          <Field label={<span>{d.name}{d.is_self && <span style={{ ...label, marginLeft: "8px" }}>this</span>}</span>}
-            description={<span style={{ ...mono, fontSize: "10px", color: C.paper2 }}>{d.type.toLowerCase()}{d.id === m.devices!.active_device_id ? " · active" : ""}</span>}
-            focusable={can} highlightOnFocus onActivate={go} onClick={go} bottomSeparator="none">
-            {can && <span style={label}>{d.is_self ? "Play here" : "Send"}</span>}
-          </Field>
-        </Row>
+          <Row key={d.id}>
+            <Field label={<span>{d.name}{mine && <span style={{ ...label, marginLeft: "8px" }}>this</span>}</span>}
+              description={<span style={{ ...mono, fontSize: "10px", color: C.paper2 }}>{d.type.toLowerCase()}{d.id === activeId ? " · active" : ""}</span>}
+              focusable={can} highlightOnFocus onActivate={go} onClick={go} bottomSeparator="none">
+              {can && <span style={label}>{mine ? "Play here" : "Send"}</span>}
+            </Field>
+          </Row>
         );
       })}
       <Note>Pick a device to move what's playing to it.</Note>
@@ -536,37 +653,43 @@ function NameField() {
 
 function Settings() {
   const m = useModel();
+  const [newKey, setNewKey] = useState(false);
   const set = async (patch: Partial<Prefs>) => {
     M.prefs = { ...M.prefs, ...patch }; emit();
     const r = await be.setPrefs(patch);
     if (r.ok) { M.prefs = r.prefs; emit(); } else fail("Couldn't save", r);
   };
-  const q: Record<number, string> = { 96: "Low · 96 kbps", 160: "Normal · 160 kbps", 320: "Very high · 320 kbps" };
+  const s = m.summary;
   return (
-    <Section id="settings" title="Settings" summary={`${q[m.prefs.bitrate]}${m.summary.running ? "" : " · receiver off"}`}>
+    <Section id="settings" title="Settings" summary={!s.installed ? "Setup" : s.running ? (s.paired ? "Receiver on" : "Waiting for pairing") : "Receiver off"}>
       <Row>
-        <ToggleField label="Receiver" description="The Spotify Connect speaker. Off frees its memory until you start it again."
-          checked={m.summary.running} disabled={!m.summary.account}
+        <ToggleField label="Receiver" description="Spotify's player on this device. Off frees its memory until you start it again."
+          checked={s.running} disabled={!s.hasKey || !s.installed}
           onChange={async (v) => { fail("Spotify", await be.power(v)); load(); }} />
       </Row>
       <Row><ToggleField label="Start with Game Mode" checked={m.prefs.autostart} onChange={(v) => set({ autostart: v })} /></Row>
       <Row><ToggleField label="Track pop-ups" description="Show the new track while Quick Access is closed." checked={m.prefs.toasts} onChange={(v) => set({ toasts: v })} /></Row>
       <Row><ToggleField label="Pause before sleep" checked={m.prefs.pauseOnSleep} onChange={(v) => set({ pauseOnSleep: v })} /></Row>
       <Row><ToggleField label="Colour cover art" description="Off keeps covers in Dossier mono." checked={m.prefs.colourArt} onChange={(v) => set({ colourArt: v })} /></Row>
-      <Row><ToggleField label="Even out loudness" checked={m.prefs.normalise} onChange={(v) => set({ normalise: v })} /></Row>
-      <Row>
-        <DropdownItem label="Audio quality" selectedOption={m.prefs.bitrate}
-          rgOptions={[96, 160, 320].map((b) => ({ data: b, label: q[b] }))}
-          onChange={(o) => set({ bitrate: o.data })} />
-      </Row>
+      <Note>Audio quality (up to lossless) is picked in Spotify's device menu on your phone.</Note>
       <NameField />
-      {m.summary.account && (
+      {s.hasKey && (newKey ? <KeyEntry onDone={() => setNewKey(false)} />
+        : <Row><ButtonItem layout="below" bottomSeparator="none" onClick={() => setNewKey(true)}>Change Soloist key</ButtonItem></Row>)}
+      {s.installed && (
+        <Row>
+          <ButtonItem layout="below" bottomSeparator="none" disabled={!!s.download}
+            onClick={async () => { if (fail("Spotify", await be.installPlayer())) toaster.toast({ title: "Spotify", body: "Player updated" }); load(); }}>
+            {s.download ? "Downloading…" : "Re-download player"}
+          </ButtonItem>
+        </Row>
+      )}
+      {(s.account || s.pairedBefore) && (
         <Row>
           <ButtonItem layout="below" bottomSeparator="none" onClick={async () => {
             if (!fail("Couldn't sign out", await be.signOut())) return;
             M.status = null; M.devices = null; M.libs = {}; M.liked = {};
             await load();
-          }}>Sign out of {m.summary.account}</ButtonItem>
+          }}>Sign out{s.account ? ` of ${s.account}` : ""}</ButtonItem>
         </Row>
       )}
     </Section>
@@ -577,10 +700,10 @@ function About() {
   return (
     <Section id="about" title="About" summary={`v${VERSION}`}>
       <Note>
-        Spotify Panel {VERSION}. Plays through {LIBRESPOT}, an open-source Spotify Connect receiver (GPL-3.0), so
-        this device works like a speaker you pick in Spotify. Not made or endorsed by Spotify. Needs Premium.
+        Spotify Panel {VERSION}. Audio comes from Spotify Soloist, Spotify's own headless player, downloaded from
+        Spotify with your own key. Your library and device list come from {LIBRESPOT} (GPL-3.0), which runs only while
+        this panel is open and never plays audio. Not made or endorsed by Spotify. Needs Premium.
       </Note>
-      <Note>Uses about 25 MB of memory while running and next to no CPU when idle. Signed out, nothing runs.</Note>
     </Section>
   );
 }
@@ -589,7 +712,14 @@ let qamVisible = false;
 
 function Panel() {
   const visible = useQuickAccessVisible();
-  useEffect(() => { qamVisible = visible; if (visible) load(); }, [visible]);
+  useEffect(() => {
+    qamVisible = visible;
+    if (!visible) return;
+    load();
+    be.touch();
+    const t = setInterval(() => be.touch(), 60000);
+    return () => clearInterval(t);
+  }, [visible]);
   useEffect(() => () => { qamVisible = false; }, []);
   return (
     <div>
@@ -610,18 +740,19 @@ export default definePlugin(() => {
     M.summary = u.state;
     if (u.kind === "status") { M.status = u.data; M.statusAt = Date.now(); }
     else if (u.kind === "devices") M.devices = u.data;
-    else if (u.kind === "track" && u.data?.uri && u.data.uri !== lastToast) {
-      lastToast = u.data.uri;
-      if (M.prefs.toasts && !qamVisible) {
+    else if (u.kind === "track" && u.data?.track?.uri && u.data.track.uri !== lastToast) {
+      const t = u.data.track;
+      const first = lastToast === "";
+      lastToast = t.uri;
+      if (!first && M.prefs.toasts && !qamVisible) {
         toaster.toast({
-          title: u.data.name ?? "Spotify",
-          body: (u.data.artist_names ?? []).join(", "),
-          logo: u.data.album_cover_url ? <img src={u.data.album_cover_url} width={64} height={64} style={{ objectFit: "cover" }} /> : undefined,
+          title: t.name || "Spotify",
+          body: (t.artist_names ?? []).join(", "),
+          logo: t.album_cover_url ? <img src={t.album_cover_url} width={64} height={64}
+            style={{ objectFit: "cover", filter: M.prefs.colourArt ? "none" : "grayscale(1)" }} /> : undefined,
           duration: 4000,
         });
       }
-    } else if (u.kind === "error" && u.data?.stage === "session") {
-      toaster.toast({ title: "Spotify", body: u.data.message ?? "Lost the connection to Spotify" });
     }
     emit();
   };

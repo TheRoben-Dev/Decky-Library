@@ -37,20 +37,17 @@ class WsTest(unittest.TestCase):
 
 class ConfigTest(unittest.TestCase):
     def test_clean_prefs(self):
-        p = config.clean_prefs({"bitrate": 123, "deviceName": "  My   Ally  ", "toasts": 0, "junk": 1})
-        self.assertEqual(p["bitrate"], 320)
+        p = config.clean_prefs({"deviceName": "  My   Ally  ", "toasts": 0, "junk": 1})
         self.assertEqual(p["deviceName"], "My Ally")
         self.assertFalse(p["toasts"])
         self.assertNotIn("junk", p)
 
-    def test_render_quotes_name(self):
-        p = config.clean_prefs({"deviceName": 'Ally: "x" # y', "bitrate": 160, "normalise": False})
-        y = config.render(p, 4242, "unix:/run/user/1000/pulse/native")
-        self.assertIn('device_name: "Ally: \\"x\\" # y"', y)
+    def test_render_helper_config(self):
+        y = config.render(4242)
         self.assertIn("  port: 4242", y)
         self.assertIn("  type: device_auth", y)
-        self.assertIn("bitrate: 160", y)
-        self.assertIn("normalisation_disabled: true", y)
+        self.assertIn("device_type: observer", y)
+        self.assertIn("audio_backend: pipe", y)
         self.assertIn("address: 127.0.0.1", y)
 
 
@@ -116,9 +113,8 @@ class DaemonTest(unittest.IsolatedAsyncioTestCase):
         await self.d.ensure(True)
         await self.wait(lambda: self.d.running and self.d.status is not None)
         pid = self.d.proc.pid
-        self.d.prefs = config.clean_prefs({"deviceName": "Renamed"})
         await self.d.restart()
-        await self.wait(lambda: self.d.running and self.d.proc.pid != pid and self.d.status and self.d.status["device_name"] == "Renamed")
+        await self.wait(lambda: self.d.running and self.d.proc.pid != pid and self.d.status is not None)
 
     async def test_refused_keys_stop_the_skip_loop(self):
         os.makedirs(self.d.config_dir, exist_ok=True)
@@ -143,42 +139,166 @@ class DaemonTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(json.load(open(self.d.state_path))["device_id"], "x")
 
 
+FAKE_SOLOIST = os.path.join(HERE, "fake_soloist.py")
+
+
+def stub_decky(root):
+    stub = types.ModuleType("decky")
+    stub.DECKY_PLUGIN_SETTINGS_DIR = os.path.join(root, "settings")
+    stub.DECKY_PLUGIN_RUNTIME_DIR = os.path.join(root, "runtime")
+    stub.DECKY_PLUGIN_LOG_DIR = os.path.join(root, "logs")
+    stub.DECKY_USER_HOME = root
+    stub.logger = logging.getLogger("decky")
+    stub.emitted = []
+
+    async def emit(ev, *a):
+        stub.emitted.append((ev, a))
+    stub.emit = emit
+    sys.modules["decky"] = stub
+    os.makedirs(stub.DECKY_PLUGIN_LOG_DIR)
+    return stub
+
+
+def install_fake_soloist(runtime):
+    d = os.path.join(runtime, "soloist")
+    os.makedirs(d, exist_ok=True)
+    import shutil as sh
+    sh.copy(FAKE_SOLOIST, os.path.join(d, "soloist"))
+    os.chmod(os.path.join(d, "soloist"), 0o755)
+    json.dump({"etag": "x", "installed": __import__("time").time(), "checked": __import__("time").time()},
+              open(os.path.join(d, "build.json"), "w"))
+
+
+class SoloistTest(unittest.IsolatedAsyncioTestCase):
+    async def asyncSetUp(self):
+        from spotpanel import soloist
+        self.mod = soloist
+        self.tmp = tempfile.TemporaryDirectory()
+        self.events = []
+
+        async def on_change(kind, data):
+            self.events.append((kind, data))
+        self.s = soloist.Soloist(os.path.join(self.tmp.name, "rt"), os.path.join(self.tmp.name, "data"),
+                                 os.path.join(self.tmp.name, "s.log"), self.tmp.name, None, logging.getLogger("s"), on_change)
+        self.s.api_key = "goodkeygoodkeygoodkey"
+        self.s.device_name = "ROG Ally"
+
+    async def asyncTearDown(self):
+        await self.s.shutdown()
+        self.tmp.cleanup()
+
+    async def wait(self, cond, t=8.0):
+        for _ in range(int(t / 0.05)):
+            if cond():
+                return
+            await asyncio.sleep(0.05)
+        self.fail("timed out")
+
+    async def test_install_from_archive(self):
+        import tarfile, io
+        arc = os.path.join(self.tmp.name, "soloist_release_x86_64.tar.gz")
+        with tarfile.open(arc, "w:gz") as tf:
+            data = b"#!/bin/sh\necho soloist\n"
+            ti = tarfile.TarInfo("soloist_release/soloist"); ti.size = len(data); ti.mode = 0o755
+            tf.addfile(ti, io.BytesIO(data))
+        self.mod.BUILD_URL = "file://" + arc
+        self.assertFalse(self.s.installed)
+        await self.s.install()
+        self.assertTrue(self.s.installed)
+        self.assertTrue(os.access(self.s.binary, os.X_OK))
+        self.assertIsNone(self.s.download)
+
+    async def test_pair_and_control(self):
+        install_fake_soloist(os.path.join(self.tmp.name, "rt"))
+        os.environ["FAKE_PAIR_AFTER"] = "0.5"
+        await self.s.ensure(True)
+        await self.wait(lambda: self.s.running and self.s.ws is not None)
+        self.assertFalse(self.s.logged_in)
+        with self.assertRaises(RuntimeError):
+            await self.s.command("play")
+        await self.wait(lambda: self.s.logged_in)
+        self.assertTrue(self.s.paired_before())
+        await self.s.command("play", uri="spotify:playlist:abc")
+        await self.wait(lambda: (self.s.status() or {}).get("track") and not self.s.status()["paused"])
+        st = self.s.status()
+        self.assertEqual(st["track"]["name"], "Song")
+        self.assertEqual(st["track"]["artist_names"], ["Artist"])
+        self.assertEqual(st["track"]["album_cover_url"], "https://i/c.jpg")
+        self.assertEqual(st["context_name"], "Mix")
+        self.assertGreaterEqual(st["track"]["position"], 5000)
+        await self.s.command("set_volume", volume=30)
+        await self.wait(lambda: self.s.status()["volume"] == 30)
+        await self.s.command("set_repeat_context", enabled=False)
+        await self.s.command("set_repeat_track", enabled=True)
+        await self.wait(lambda: self.s.status()["repeat_track"])
+        with self.assertRaises(RuntimeError):
+            await self.s.command("play", uri="spotify:bad:1")
+        self.assertTrue(any(k == "track" for k, _ in self.events))
+
+    async def test_bad_key_reports_error(self):
+        install_fake_soloist(os.path.join(self.tmp.name, "rt"))
+        self.s.api_key = "badkeybadkeybadkey"
+        await self.s.ensure(True)
+        await self.wait(lambda: self.s.last_error and "invalid api key" in self.s.last_error)
+
+    async def test_no_key_does_not_start(self):
+        install_fake_soloist(os.path.join(self.tmp.name, "rt"))
+        self.s.api_key = None
+        await self.s.ensure(True)
+        await asyncio.sleep(0.2)
+        self.assertFalse(self.s.running)
+
+
 class PluginTest(unittest.IsolatedAsyncioTestCase):
-    """main.py with a stub decky module."""
+    """main.py with a stub decky module, fake Soloist and fake go-librespot."""
 
     async def asyncSetUp(self):
         self.tmp = tempfile.TemporaryDirectory()
-        stub = types.ModuleType("decky")
-        stub.DECKY_PLUGIN_SETTINGS_DIR = os.path.join(self.tmp.name, "settings")
-        stub.DECKY_PLUGIN_RUNTIME_DIR = os.path.join(self.tmp.name, "runtime")
-        stub.DECKY_PLUGIN_LOG_DIR = os.path.join(self.tmp.name, "logs")
-        stub.DECKY_USER_HOME = self.tmp.name
-        stub.logger = logging.getLogger("decky")
-        self.emitted = []
-
-        async def emit(ev, *a):
-            self.emitted.append((ev, a))
-        stub.emit = emit
-        sys.modules["decky"] = stub
-        os.makedirs(stub.DECKY_PLUGIN_LOG_DIR)
+        self.decky = stub_decky(self.tmp.name)
         sys.path.insert(0, ROOT)
         import importlib
         import main
         self.main = importlib.reload(main)
         self.p = self.main.Plugin()
         self.p.binary = FAKE
-        self.p.d.binary = FAKE
+        self.p.helper.binary = FAKE
 
     async def asyncTearDown(self):
         await self.p._unload()
         self.tmp.cleanup()
 
-    async def test_flow(self):
+    async def test_setup_flow(self):
+        os.environ["FAKE_PAIR_AFTER"] = "0.3"
         os.environ["FAKE_APPROVE_AFTER"] = "0.3"
         s = await self.p.get_state()
-        self.assertTrue(s["ok"]); self.assertIsNone(s["account"])
+        self.assertTrue(s["ok"])
+        self.assertFalse(s["hasKey"]); self.assertFalse(s["installed"]); self.assertIsNone(s["account"])
+        self.assertFalse((await self.p.set_key("nope"))["ok"])
+        self.assertTrue((await self.p.set_key("  goodkeygoodkey goodkey \n"))["ok"])
+        self.assertEqual(oct(os.stat(self.p.key_path).st_mode & 0o777), "0o600")
+        self.assertEqual(self.p.sol.api_key, "goodkeygoodkeygoodkey")
+        install_fake_soloist(self.decky.DECKY_PLUGIN_RUNTIME_DIR)
+        await self.p.reload_key()
+        for _ in range(100):
+            if self.p.sol.logged_in:
+                break
+            await asyncio.sleep(0.05)
+        self.assertTrue((await self.p.get_state())["paired"])
         self.assertFalse((await self.p.play("javascript:alert(1)"))["ok"])
-        self.assertFalse((await self.p.player("rm -rf"))["ok"])
+        self.assertTrue((await self.p.play("spotify:playlist:abc", True))["ok"])
+        self.assertTrue((await self.p.player("volume", 250))["ok"])
+        for _ in range(100):
+            st = self.p.sol.status()
+            if st and st["volume"] == 100 and st["shuffle_context"]:
+                break
+            await asyncio.sleep(0.05)
+        self.assertEqual(self.p.sol.status()["volume"], 100)
+        self.assertTrue(self.p.sol.status()["shuffle_context"])
+        self.assertTrue((await self.p.player("repeat", "track"))["ok"])
+        self.assertFalse((await self.p.player("repeat", "sideways"))["ok"])
+        self.assertTrue((await self.p.player("playpause"))["ok"])
+        # library needs the helper's sign-in
+        self.assertFalse((await self.p.library("playlists"))["ok"])
         await self.p.signin_start()
         for _ in range(100):
             r = await self.p.signin_poll()
@@ -186,26 +306,16 @@ class PluginTest(unittest.IsolatedAsyncioTestCase):
                 break
             await asyncio.sleep(0.05)
         self.assertEqual(r["account"], "roben")
-        for _ in range(100):
-            if self.p.d.status:
-                break
-            await asyncio.sleep(0.05)
-        self.assertTrue((await self.p.player("volume", 250))["ok"])
-        for _ in range(100):
-            if self.p.d.status and self.p.d.status["volume"] == 100:
-                break
-            await asyncio.sleep(0.05)
-        self.assertEqual(self.p.d.status["volume"], 100)  # clamped
         lib = await self.p.library("playlists")
+        self.assertTrue(lib["ok"], lib)
         self.assertEqual(lib["items"][0]["folder"], "F")
         self.assertTrue((await self.p.liked("spotify:track:t1"))["liked"])
-        self.assertTrue(any(e == "sp_update" for e, _ in self.emitted))
-        r = await self.p.set_prefs({"bitrate": 96})
-        self.assertEqual(r["prefs"]["bitrate"], 96)
-        self.assertEqual(json.load(open(self.p.prefs_path))["bitrate"], 96)
+        self.assertTrue(any(e == "sp_update" for e, _ in self.decky.emitted))
+        # sign out unpairs Soloist but keeps the key, and forgets the library sign-in
         self.assertTrue((await self.p.sign_out())["ok"])
-        self.assertIsNone((await self.p.get_state())["account"])
-        self.assertFalse(self.p.d.running)
+        s = await self.p.get_state()
+        self.assertIsNone(s["account"]); self.assertTrue(s["hasKey"])
+        self.assertFalse(os.path.exists(os.path.join(self.p.sol.data_dir, "session")))
 
 
 if __name__ == "__main__":
