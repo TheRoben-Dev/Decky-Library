@@ -120,6 +120,20 @@ class DaemonTest(unittest.IsolatedAsyncioTestCase):
         await self.d.restart()
         await self.wait(lambda: self.d.running and self.d.proc.pid != pid and self.d.status and self.d.status["device_name"] == "Renamed")
 
+    async def test_refused_keys_stop_the_skip_loop(self):
+        os.makedirs(self.d.config_dir, exist_ok=True)
+        json.dump({"credentials": {"username": "roben", "data": "eA=="}}, open(self.d.state_path, "w"))
+        os.environ["FAKE_REFUSE"] = "1"
+        try:
+            await self.d.ensure(True)
+            await self.wait(lambda: self.d.running and self.d.status is not None)
+            await self.d.call("POST", "/player/play", {"uri": "spotify:playlist:abc"})
+            await self.wait(lambda: self.d.last_error and "refused" in self.d.last_error)
+            await self.wait(lambda: self.d.status and self.d.status["paused"])
+            self.assertEqual(sum(1 for k, _ in self.events if k == "error"), 5)
+        finally:
+            del os.environ["FAKE_REFUSE"]
+
     async def test_forget_credentials(self):
         os.makedirs(self.d.config_dir, exist_ok=True)
         json.dump({"device_id": "x", "credentials": {"username": "roben", "data": "eA=="}}, open(self.d.state_path, "w"))

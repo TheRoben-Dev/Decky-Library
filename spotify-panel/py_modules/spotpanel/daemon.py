@@ -22,6 +22,7 @@ PREFERRED_PORT = 36781
 BACKOFF = (2, 5, 15, 30, 60)
 SIGNIN_WINDOW = 15 * 60  # stop waiting for a pairing after this long
 LOG_CAP = 512 * 1024
+REFUSAL_LIMIT = 3
 
 
 def free_port() -> int:
@@ -72,6 +73,7 @@ class Daemon:
         self.failures = 0
         self._refresh_pending = False
         self._lock = asyncio.Lock()
+        self.refusals = 0  # audio keys Spotify refused in a row
 
     # ------------------------------------------------------------ credentials
 
@@ -285,6 +287,24 @@ class Daemon:
             await self.refresh()
         asyncio.create_task(later())
 
+    async def _playback_error(self, data: dict):
+        """A few refused tracks are normal (Spotify gates some per context). A run of them means
+        Spotify refuses this player for the account: skipping on only burns the rate limit
+        (go-librespot 0.10.7 skips up to 50 tracks in seconds), so stop and say why."""
+        await self.on_change("error", data)
+        refused = data.get("unplayable") or data.get("kind") in ("restricted", "rejected")
+        self.refusals = self.refusals + 1 if refused else 0
+        if self.refusals == REFUSAL_LIMIT:
+            self.last_error = ("Spotify refused to play to this player (audio key refused). "
+                               "Stopped to avoid a rate limit.")
+            self.log.warning(f"{REFUSAL_LIMIT} refused tracks in a row; pausing")
+            try:
+                await self.call("POST", "/player/pause")
+            except Exception:
+                pass
+            await self.on_change("daemon", None)
+        self._schedule_refresh()
+
     async def _pump(self):
         """Follow /events for the life of one daemon process."""
         delay = 0.3
@@ -312,7 +332,11 @@ class Daemon:
                         await self.on_change("track", data)
                         self._schedule_refresh()
                     elif kind == "playback_error":
-                        await self.on_change("error", data)
+                        await self._playback_error(data or {})
+                    elif kind == "playing":
+                        if self.refusals:
+                            self.refusals = 0
+                            self.last_error = None
                         self._schedule_refresh()
                     else:
                         self._schedule_refresh()
