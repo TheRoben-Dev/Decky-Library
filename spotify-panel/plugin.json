@@ -1,0 +1,17 @@
+{
+  "name": "Spotify Panel",
+  "author": "Roben",
+  "flags": [],
+  "api_version": 1,
+  "publish": {
+    "tags": [
+      "spotify",
+      "music",
+      "connect",
+      "nightgrid",
+      "dossier"
+    ],
+    "description": "Spotify in Quick Access, like the PS5 music card: this handheld becomes a Spotify Connect speaker (go-librespot) that keeps playing while you game. Now playing, controls, volume, Liked Songs, playlists, albums and artists, phone QR sign-in. Unofficial; needs Premium.",
+    "image": "https://opengraph.githubassets.com/1/TheRoben-Dev/Decky-Library"
+  }
+}
