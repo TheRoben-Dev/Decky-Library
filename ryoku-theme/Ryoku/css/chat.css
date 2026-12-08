@@ -1,0 +1,58 @@
+/* Ryoku — chat.css  (QuickAccess + bigpicture)
+ * Friends & Chat. Friends list and chat use classic (mostly unhashed) class names; Steam's rules are
+ * `.GamepadMode …` (0,3,0+) and load after ours on QuickAccess, so selectors double a class to win.
+ */
+/* Chat window */
+.BasicUI .chatWindow {
+  background: var(--ry-bg-0);
+}
+.BasicUI .chatWindow .chatHeader.chatHeader {
+  background: var(--ry-bg-1);
+  border-left: 2px solid var(--ry-text-1);
+  box-shadow: inset 0 -1px 0 var(--ry-line);
+}
+.BasicUI .chatWindow .chatHeader.chatHeader.InGameHeader {
+  border-left-color: var(--ry-text-0);
+}
+.BasicUI .chatWindow .chatEntry > .chatentry_chatEntryControls.chatentry_chatEntryControls {
+  background-color: var(--ry-bg-1);
+  box-shadow: inset 0 1px 0 var(--ry-line);
+}
+.BasicUI .FriendChatTypingNotification {
+  background: linear-gradient(to top, var(--ry-bg-0) 0%, var(--ry-bg-0) 12px, transparent 80%);
+}
+.BasicUI .ChatHistorySelector {
+  background: var(--ry-sel-fill);
+  box-shadow: inset 2px 0 0 var(--ry-active);
+}
+/* Message text: timestamps muted, links in the partner colour */
+.BasicUI .chatWindow .msgText a,
+.BasicUI .chatWindow .msgText a:visited {
+  color: var(--ry-data);
+}
+.BasicUI .chatWindow .speakerTimeStamp {
+  color: var(--ry-text-1);
+}
+
+/* Friends list */
+.BasicUI .GamepadMode.friendlist.gpfocuswithin,
+.BasicUI .GamepadMode .multiChatDialog.gpfocuswithin {
+  background: var(--ry-bg-1);
+}
+.BasicUI :is(.gpfocus .friendGroup .groupName, .friendGroup .groupName.gpfocus) {
+  background: var(--ry-sel-fill);
+}
+.BasicUI .friendGroup .groupName {
+  color: var(--ry-text-1);
+}
+.BasicUI .friendGroup.gameGroup .groupName .groupCount.groupCount { color: var(--ry-ok); }
+.BasicUI .TabPanelHeader .friendListButton.friendListButton:is(.NewChatGroupButton, .AddFriendButton) {
+  background-color: var(--ry-bg-2);
+  border: 1px solid var(--ry-line);
+  border-radius: var(--ry-radius);
+}
+.BasicUI .RightSideButtonContainer :is(.FriendActionsButton, .oneOnOneVoiceChatButton, .inviteAnotherFriendButton) {
+  background-color: var(--ry-bg-2);
+  border-radius: var(--ry-radius);
+}
+.BasicUI .dropTargetBox { border-color: var(--ry-frame); }

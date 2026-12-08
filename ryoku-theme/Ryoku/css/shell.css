@@ -1,0 +1,133 @@
+/* Ryoku — shell.css  (bigpicture)
+ * Top bar, bottom button bar, tab strips, game covers, the Play button.
+ * Tabs: bone 2 text; the current tab is bone with a 2px vermilion rule under it; a focused tab
+ * inverts. `.BasicUI` prefix on every rule: +1 class over Steam's equivalents.
+ */
+
+/* ── Top bar ─────────────────────────────────────────────── */
+.BasicUI .header_Header.header_HeaderOpaque {
+  background-color: color-mix(in srgb, var(--ry-bg-0) 94%, transparent);
+  box-shadow: inset 0 -1px 0 var(--ry-line);
+}
+.BasicUI .header_HeaderItem {
+  border-radius: var(--ry-radius);
+}
+.BasicUI .header_HeaderItem.gpfocus,
+.BasicUI .header_HeaderItem.gpfocuswithin {
+  background: var(--ry-active) !important;
+  box-shadow: none;
+  color: var(--ry-on-fill) !important;
+}
+.BasicUI .header_Clock {
+  color: var(--ry-text-0);
+  font-variant-numeric: tabular-nums;
+}
+.BasicUI .header_HeaderDownloadContainer .header_HeaderDownloadProgressBar {
+  background-color: var(--ry-active);
+}
+
+/* ── Bottom button bar ── */
+.BasicUI .footer_BasicFooter {
+  background: color-mix(in srgb, var(--ry-bg-0) 94%, transparent);
+  border-top: 1px solid var(--ry-line);
+  color: var(--ry-text-1);
+}
+
+/* ── Tab strips (Home / Library / game page tabs) ────────── */
+.BasicUI .gamepadtabbedpage_TabsRowScroll {
+  background: transparent;
+  box-shadow: inset 0 -1px 0 var(--ry-line);
+}
+.BasicUI .gamepadtabbedpage_Tab {
+  border-radius: var(--ry-radius) !important;
+  color: var(--ry-text-1);
+  background: transparent;
+}
+.BasicUI .gamepadtabbedpage_Tab.gamepadtabbedpage_Selected {
+  color: var(--ry-text-0) !important;
+  background: transparent !important;
+  box-shadow: inset 0 calc(-1 * var(--ry-weight-active)) 0 var(--ry-shu);   /* vermilion underline */
+}
+.BasicUI .gamepadtabbedpage_Tab.gpfocus {
+  color: var(--ry-on-fill) !important;
+  background: var(--ry-active) !important;
+  box-shadow: none;
+}
+/* Counts: a hairline-framed mono chip; on the inverted (focused) tab it inverts back */
+.BasicUI .gamepadtabbedpage_Tab .gamepadtabbedpage_TabCount,
+.BasicUI .gamepadtabbedpage_Tab.gamepadtabbedpage_Selected .gamepadtabbedpage_TabCount {
+  color: var(--ry-text-1) !important;
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--ry-frame);
+  border-radius: var(--ry-radius) !important;
+  opacity: 1 !important;
+}
+.BasicUI .gamepadtabbedpage_Tab.gpfocus .gamepadtabbedpage_TabCount {
+  color: var(--ry-text-0) !important;
+  background: var(--ry-on-fill) !important;
+  box-shadow: none;
+  border-radius: var(--ry-radius) !important;
+  opacity: 1 !important;
+}
+.BasicUI .gamepadtabbedpage_Tab :is(svg, img) {
+  color: currentColor;
+}
+/* New-items badge: a vermilion mark */
+.BasicUI .gamepadtabbedpage_TabBadge {
+  background-color: var(--ry-shu);
+  color: var(--ry-on-shu);
+  border-radius: var(--ry-radius);
+}
+
+/* ── Game covers (Home Recent Games + Library grid): Steam paints its own white outline ── */
+.BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox.gpfocus,
+.BasicUI .appportrait_LibraryItemBox.appportrait_LibraryItemBox.Focusable:focus {
+  outline-color: var(--ry-active) !important;
+  box-shadow: none !important;
+}
+.BasicUI .appportrait_LibraryItemBox,
+.BasicUI .appportrait_LibraryItemBox .libraryassetimage_Container,
+.BasicUI .appportrait_LibraryItemBox .libraryassetimage_Image {
+  border-radius: var(--ry-radius);
+}
+
+/* ── Primary game action button ──────────────────────────── */
+/* Play (Steam's green variant) is the page's vermilion mark: red at rest, a 2px bone line inside
+ * when focused. Install / Update / Stream sit in ink with a hairline and invert on focus. */
+.BasicUI .basicappdetailssectionstyler_AppActionButton {
+  border-radius: var(--ry-radius);
+}
+.BasicUI .appactionbutton_Green .appactionbutton_ButtonChild,
+.BasicUI .appactionbutton_Green .appactionbutton_ButtonChild.Focusable:focus,
+.BasicUI .appactionbutton_Green .appactionbutton_ButtonChild.gpfocus {
+  background: var(--ry-shu) !important;
+  color: var(--ry-on-shu) !important;
+}
+.BasicUI .appactionbutton_Green .appactionbutton_ButtonChild.Focusable:focus,
+.BasicUI .appactionbutton_Green .appactionbutton_ButtonChild.gpfocus {
+  box-shadow: inset 0 0 0 var(--ry-weight-active) var(--ry-on-shu), inset 0 0 0 4px var(--ry-shu) !important;
+}
+.BasicUI .appactionbutton_Green .appactionbutton_ButtonChild svg {
+  fill: currentColor;
+  color: var(--ry-on-shu);
+}
+.BasicUI .appactionbutton_ButtonChild:not(.appactionbutton_Green .appactionbutton_ButtonChild).Focusable:focus,
+.BasicUI .appactionbutton_ButtonChild:not(.appactionbutton_Green .appactionbutton_ButtonChild).gpfocus {
+  background: var(--ry-active) !important;
+  color: var(--ry-on-fill) !important;
+  box-shadow: none;
+}
+.BasicUI .appactionbutton_ButtonChild:not(.appactionbutton_Green .appactionbutton_ButtonChild):is(.Focusable:focus, .gpfocus) svg {
+  fill: currentColor;
+  color: var(--ry-on-fill);
+}
+
+/* Small status labels */
+.BasicUI .appdetailsheader_DemoBanner {
+  background-color: var(--ry-active);
+  color: var(--ry-on-fill);
+}
+.BasicUI .homestorecarousel_StoreCarouselCtn .gamecapsule_InLibrary {
+  background: var(--ry-active);
+  color: var(--ry-on-fill);
+}

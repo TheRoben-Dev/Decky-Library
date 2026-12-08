@@ -1,0 +1,34 @@
+/* Ryoku — home.css  (bigpicture)
+ * Home spotlight: Steam shows the focused recent game's hero art behind the Recent Games row and
+ * swaps it as focus moves. Ryoku washes it in ink: monochrome, warm, dimmed, fading into the black
+ * (Hero art option: Colour keeps the art's colour). One static filter on one image; nothing moves.
+ * Style only: card positions, sizes and Steam's own focus lift are untouched.
+ */
+.BasicUI {
+  --ry-hero-filter: grayscale(1) sepia(.14) brightness(.5) contrast(1.08);   /* ink on warm paper */
+}
+.gamepadhomerecentgames_RecentGamesBackgroundContainer {
+  -webkit-mask-image: radial-gradient(120% 100% at 50% 20%, #000 0%, rgba(0, 0, 0, .8) 50%, transparent 100%);
+          mask-image: radial-gradient(120% 100% at 50% 20%, #000 0%, rgba(0, 0, 0, .8) 50%, transparent 100%);
+}
+.gamepadhomerecentgames_RecentGamesBackgroundImages {
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, .8) 0%, rgba(0, 0, 0, .45) 45%, rgba(0, 0, 0, .1) 75%, transparent 100%);
+          mask-image: linear-gradient(to bottom, rgba(0, 0, 0, .8) 0%, rgba(0, 0, 0, .45) 45%, rgba(0, 0, 0, .1) 75%, transparent 100%);
+}
+.gamepadhomerecentgames_RecentGamesBackgroundImage {
+  filter: var(--ry-hero-filter);
+}
+/* Focused cover: a 2px bone frame with a 2px ink gap, instead of Steam's white glow. */
+.BasicUI .appportrait_InRecentGames.Focusable:focus {
+  box-shadow: 0 0 0 2px var(--ry-bg-0), 0 0 0 4px var(--ry-active);
+}
+.basicgamecarousel_CarouselCapsuleBackgroundGlow {
+  opacity: 0;
+}
+.gamepadhomerecentgames_RecentGamesHeaderLabel {
+  color: var(--ry-label);
+}
+/* Game name over the art: one tight shadow for legibility only */
+.gamepadhomerecentgames_RecentGamesContainer .marquee_Content {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .85);
+}

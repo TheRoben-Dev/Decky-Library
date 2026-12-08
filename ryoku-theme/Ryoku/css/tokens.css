@@ -1,0 +1,66 @@
+/* Ryoku — tokens.css  (every tab)
+ * An unofficial Game Mode theme in the style of Ryoku Linux (ryoku.dev, "力と美のために", for the
+ * sake of power and beauty): warm bone type on pure black, paper and ink, one vermilion mark,
+ * soft corners and pill controls, and sumi-e ink-wash scenery with a red sun behind it all.
+ * The frame retints with the scene: each Backdrop option also sets the accent (options/scene-*.css),
+ * the way Ryoku's desktop retints from its wallpaper.
+ * Every other file uses only these variables.
+ *
+ * The Decky-Library plugins' skin lives in plugin-skin.css (Plugin skin option).
+ * Selectors everywhere use CSS Loader's stable class names (module_Class), which it rewrites
+ * to Steam's current hashed classes when it injects.
+ */
+:root {
+  /* Palette */
+  --ry-ink-0: #000000;        /* ground: pure black */
+  --ry-ink-1: #0C0B0A;        /* panels (warm) */
+  --ry-ink-2: #1A1816;        /* raised, selected row */
+  --ry-rule: #3B3632;         /* frames, hairlines */
+  --ry-rule-faint: #24211E;   /* separators inside a frame */
+  --ry-bone-3: #6E665D;       /* labels */
+  --ry-bone-2: #A89E91;       /* secondary text */
+  --ry-bone: #EAE0D0;         /* text, the bone plate (inverted active) */
+  --ry-shu: #E2342A;          /* vermilion (朱): Play, badges, the brush chip, danger */
+
+  /* Roles */
+  --ry-bg-0: var(--ry-ink-0);
+  --ry-bg-1: var(--ry-ink-1);
+  --ry-bg-2: var(--ry-ink-2);
+  --ry-line: var(--ry-rule-faint);
+  --ry-frame: var(--ry-rule);
+  --ry-text-0: var(--ry-bone);
+  --ry-text-1: var(--ry-bone-2);
+  --ry-label: color-mix(in srgb, var(--ry-bone-3) 55%, var(--ry-bone-2));  /* lifted a step for a 7" screen */
+  --ry-active: var(--ry-bone);            /* focus, selection: the bone plate, 2px lines */
+  --ry-data: var(--ry-bone);              /* values, counts, bars */
+  --ry-on-fill: var(--ry-ink-0);          /* text on a bone plate */
+  --ry-sel-fill: var(--ry-ink-2);
+  --ry-ok: var(--ry-bone);
+  --ry-danger: var(--ry-shu);
+  --ry-on-shu: var(--ry-bone);            /* text on a vermilion fill (Accent: Bone flips it to ink) */
+
+  /* Shape */
+  --ry-radius: 8px;           /* buttons, rows, keys, cards */
+  --ry-radius-lg: 14px;       /* panels, dialogs, menus */
+  --ry-pill: 999px;           /* toggles, sliders, dots */
+  --ry-hairline: 1px solid var(--ry-frame);
+  --ry-weight-active: 2px;
+
+  /* The brush chip: a short slanted vermilion stroke in a panel's top-right corner, after the
+   * chip in Ryoku's mark (drawn here as a gradient, not the logo). A background layer, no extra
+   * element; it follows --ry-shu. Use as `background: var(--ry-ticks), <fill>` with the vars below. */
+  --ry-ticks: linear-gradient(115deg, transparent 0 34%, var(--ry-shu) 34% 66%, transparent 66%);
+  --ry-ticks-pos: right 12px top 10px;
+  --ry-ticks-size: 14px 7px;
+
+  /* Diagonal hatch: empty space, free storage, disabled or reserved areas */
+  --ry-hatch: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in srgb, var(--ry-bone-3) 34%, transparent) 5px 6px);
+
+  /* Backdrop: one pre-rendered still (tools/render_backdrop.py). The Backdrop option swaps it. */
+  --ry-backdrop: url("/themes_custom/Ryoku/images/ink-sun.png");
+
+  /* Type. Families are registered in fonts.css. */
+  --ry-font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --ry-font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
+  --ry-font-body: "Inter", "Motiva Sans", system-ui, sans-serif;
+}

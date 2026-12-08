@@ -1,0 +1,5 @@
+/* Ryoku — options/accent-gold.css  (Accent: Gold; overrides the Backdrop's own accent) */
+html:root:root {
+  --ry-shu: #D9A441;
+  --ry-on-shu: #000000;
+}

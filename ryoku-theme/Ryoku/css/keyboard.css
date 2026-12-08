@@ -1,0 +1,110 @@
+/* Ryoku — keyboard.css  (bigpicture)
+ * On-screen keyboard, Default keyboard theme only (Points Shop keyboards stay untouched).
+ * Steam drives the Default theme with CSS variables on `.virtualkeyboard_Keyboard.DefaultTheme`
+ * (0,2,0); they're redefined here at 0,3,0. Steam paints the focused key white and the pressed key
+ * with a literal blue (0,4,0); those are answered at 0,5,0.
+ * Look: an ink keypad under a hairline, keys as hairline-framed cells, modifiers a step
+ * darker with bone 2 labels, the focused key framed in 2px bone, Caps/Shift and the pressed key
+ * inverted (bone, ink), the text bar an ink field with a bone underline and cursor.
+ */
+.BasicUI .virtualkeyboard_Keyboard.DefaultTheme {
+  /* panel */
+  --background-color: var(--ry-bg-1);
+  --foreground-color: var(--ry-text-0);
+  /* letter keys */
+  --key-background-color: var(--ry-bg-2);
+  --key-color: var(--ry-text-0);
+  --key-shift-label-color: var(--ry-text-1);
+  --key-spacebar-background-color: var(--ry-bg-2);
+  --key-spacebar-color: var(--ry-text-1);
+  --key-spacer-background-color: transparent;
+  /* modifiers: a step darker, muted labels */
+  --key-meta-background-color: var(--ry-bg-0);
+  --key-meta-color: var(--ry-text-1);
+  --key-tab-background-color: var(--ry-bg-0);
+  --key-tab-color: var(--ry-text-1);
+  --key-caps-background-color: var(--ry-bg-0);
+  --key-caps-color: var(--ry-text-1);
+  --key-shift-background-color: var(--ry-bg-0);
+  --key-shift-color: var(--ry-text-1);
+  --key-backspace-background-color: var(--ry-bg-0);
+  --key-backspace-color: var(--ry-text-1);
+  --key-enter-background-color: var(--ry-bg-0);
+  --key-enter-color: var(--ry-data);
+  --key-deadkey-background-color: var(--ry-bg-0);
+  --key-deadkeyinactive-color: var(--ry-text-1);
+  --key-deadkeyactive-color: var(--ry-shu);
+  --key-action-button-glyph-color: var(--ry-text-1);
+  --key-enter-action-button-glyph-color: var(--ry-data);
+  /* focus: ink 2 cell, bone label (the border is on the key below) */
+  --key-focused-background-color: var(--ry-sel-fill);
+  --key-focused-color: var(--ry-active);
+  --key-focused-shift-label-color: color-mix(in srgb, var(--ry-active) 65%, transparent);
+  --key-focused-action-button-left-color: var(--ry-active);
+  --key-focused-action-button-right-color: var(--ry-active);
+  /* pressed + toggles */
+  --key-touched-background-color: var(--ry-active);
+  --key-touched-color: var(--ry-on-fill);
+  --key-toggleon-background-color: var(--ry-active);
+  --key-toggleon-color: var(--ry-on-fill);
+  --key-toggleoneshot-color: var(--ry-active);
+  --key-pointer-background-color: var(--ry-active);
+  --key-pointer-stroke-color: var(--ry-on-fill);
+  /* long-press popup */
+  --key-extendedkey-background-color: var(--ry-bg-2);
+  --key-extendedkey-color: var(--ry-text-0);
+  --key-extendedkey-focused-background-color: var(--ry-data);
+  --key-extendedkey-focused-color: var(--ry-on-fill);
+  --key-extendedkey-hover-background-color: var(--ry-data);
+  --key-extendedkey-hover-color: var(--ry-on-fill);
+  /* emoji picker */
+  --key-emoji-category-highlight-background-color: var(--ry-line);
+  --key-emoji-focused-background-color: var(--ry-bg-0);
+  --key-emoji-focused-color: var(--ry-active);
+
+  border-radius: var(--ry-radius);
+  box-shadow: inset 0 1px 0 var(--ry-frame);
+}
+/* Keys: hairline cells. */
+.BasicUI .virtualkeyboard_Keyboard.DefaultTheme :is(.virtualkeyboard_KeyboardKey, .virtualkeyboard_KeyboardExtendedKey, .virtualkeyboard_KeyboardEmojiKey) {
+  border-radius: var(--ry-radius);
+  box-shadow: inset 0 0 0 1px var(--ry-line);
+  text-shadow: none;
+}
+/* Focused key: 2px bone, like every other focus in Ryoku. */
+.BasicUI .virtualkeyboard_Keyboard.DefaultTheme .virtualkeyboard_KeyboardKey.virtualkeyboard_Focused,
+.BasicUI .virtualkeyboard_Keyboard.DefaultTheme :is(.virtualkeyboard_KeyboardExtendedKey, .virtualkeyboard_KeyboardEmojiKey).gpfocus {
+  box-shadow: inset 0 0 0 2px var(--ry-active);
+  z-index: 2;
+}
+.BasicUI .virtualkeyboard_Keyboard.DefaultTheme .virtualkeyboard_KeyboardKey.virtualkeyboard_Focused::before {
+  border-radius: var(--ry-radius);
+}
+/* Caps / Shift on: inverted cell. */
+.BasicUI .virtualkeyboard_Keyboard.DefaultTheme .virtualkeyboard_KeyboardKey.virtualkeyboard_ToggleOn {
+  box-shadow: none;
+}
+.BasicUI .virtualkeyboard_Keyboard.DefaultTheme .virtualkeyboard_KeyboardKey.virtualkeyboard_ToggleOn :is(.virtualkeyboard_ShiftedLabel, .virtualkeyboard_AltGrLabel) {
+  color: var(--ry-on-fill);
+}
+/* Pressed: bone flash (Steam's is a literal blue at 0,4,0). */
+.BasicUI .virtualkeyboard_Keyboard.DefaultTheme .virtualkeyboard_KeyboardKey.virtualkeyboard_Touched {
+  background-color: var(--ry-active);
+  color: var(--ry-on-fill);
+}
+.BasicUI .virtualkeyboard_Keyboard.DefaultTheme .virtualkeyboard_KeyboardKey.virtualkeyboard_Touched::after {
+  border-radius: var(--ry-radius);
+}
+/* Text bar above the keyboard: sunk into the panel. */
+.BasicUI .virtualkeyboardcontainer_VirtualKeyboardTextBuffer {
+  background-color: var(--ry-bg-0);
+  border-radius: var(--ry-radius);
+  box-shadow: inset 0 0 0 1px var(--ry-line), inset 0 -2px 0 var(--ry-active);
+}
+.BasicUI .virtualkeyboardcontainer_VirtualKeyboardTextBufferText {
+  color: var(--ry-text-0);
+}
+.BasicUI .virtualkeyboardcontainer_VirtualKeyboardTextBufferCursor {
+  background-color: var(--ry-active);
+  box-shadow: none;
+}

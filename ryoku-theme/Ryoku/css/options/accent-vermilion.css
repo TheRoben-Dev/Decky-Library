@@ -1,0 +1,4 @@
+/* Ryoku — options/accent-vermilion.css  (Accent: Vermilion; overrides the Backdrop's own accent) */
+html:root:root {
+  --ry-shu: #E2342A;
+}

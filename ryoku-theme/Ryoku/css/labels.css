@@ -1,0 +1,13 @@
+/* Ryoku — labels.css  (bigpicture, MainMenu, QuickAccess)
+ * Colour only: Steam's text case, spacing and sizes are unchanged (the faces live in type.css).
+ * Section labels sit back in bone 3; titles are bone.
+ */
+.BasicUI .DialogControlsSectionHeader,
+.BasicUI .homestorecarousel_Header {
+  color: var(--ry-label);
+}
+.BasicUI .quickaccessmenu_Title,
+.BasicUI .gamepaddialog_GamepadDialogContent .DialogHeader {
+  color: var(--ry-text-0);
+  text-shadow: none;
+}

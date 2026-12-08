@@ -1,0 +1,57 @@
+/* Ryoku — canvas.css  (bigpicture)
+ * The ground: one pre-rendered still behind Home, Library and full pages (images/ink-sun.png by
+ * default; Backdrop swaps it). Original sumi-e scenery made by tools/render_backdrop.py: ink-wash
+ * ridges fading into mist under a red sun, ordered-dithered like Ryoku's own artwork. It's a
+ * background on the page containers: decoded once, painted once, nothing animated, no overlay element.
+ */
+.BasicUI .gamepadui_BasicHome.gamepadui_OpaqueBackground,
+.BasicUI .gamepadlibrary_GamepadLibrary,
+.BasicUI .gamepadpage_GamepadPage.gamepadpage_DialogBackground,
+.BasicUI .appdetails_ScrollContainer.appdetails_Glassy,
+.BasicUI .gamepadpagedsettings_PagedSettingsDialog {
+  background-color: var(--ry-bg-0);
+  background-image: var(--ry-backdrop);
+  background-size: cover;
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+}
+
+/* Placeholders behind cover art (Steam rgb(14,20,27)): reserved space → hatch */
+.BasicUI .libraryassetimage_Container,
+.BasicUI .libraryassetimage_GreyBackground.libraryassetimage_GreyBackground {
+  background-color: var(--ry-bg-1);
+  background-image: var(--ry-hatch);
+}
+
+/* Game details page: flat ink instead of Steam's blue-grey glass */
+.BasicUI .appdetails_ScrollContainer {
+  background-color: var(--ry-bg-0);
+}
+.BasicUI .basicappdetailssectionstyler_AppDetailsRoot {
+  background: color-mix(in srgb, var(--ry-bg-0) 78%, transparent);
+}
+/* Panels on the game page: hairline frame with the vermilion brush chip in a corner */
+.BasicUI .appdetailssection_AppDetailsSectionContainer.appdetailssection_RightColumnSection,
+.BasicUI .appdetailssection_Highlight,
+.BasicUI .appdetailscommunityfeed_CommunityItem,
+.BasicUI .appdetailsgameinfopanel_DeckVerifiedInfo,
+.BasicUI .recentlycompleted_RecentlyCompletedItem {
+  background-color: var(--ry-bg-1);
+  background-image: var(--ry-ticks);
+  background-position: var(--ry-ticks-pos);
+  background-size: var(--ry-ticks-size);
+  background-repeat: no-repeat;
+  border: var(--ry-hairline);
+  border-radius: var(--ry-radius-lg);
+  box-shadow: none;
+}
+
+/* Home store rows (Trending among friends …) */
+.BasicUI .homestorecarousel_StoreCarouselCtn .gamecapsule_GameCapsule {
+  background: var(--ry-bg-1);
+  border-radius: var(--ry-radius);
+  box-shadow: inset 0 0 0 1px var(--ry-line);
+}
+.BasicUI .homestorecarousel_StoreCarouselCtn .gamecapsule_BottomBar {
+  background: var(--ry-bg-2);
+}

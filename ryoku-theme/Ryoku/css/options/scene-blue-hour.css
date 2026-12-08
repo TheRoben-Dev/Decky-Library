@@ -1,0 +1,10 @@
+/* Ryoku — options/scene-blue-hour.css  (Backdrop: Blue hour)
+ * Deep blue ridges under a rose sun. The frame retints with it: inks lean blue, the mark goes rose. */
+html:root {
+  --ry-backdrop: url("/themes_custom/Ryoku/images/blue-hour.png");
+  --ry-ink-1: #070C12;
+  --ry-ink-2: #121A24;
+  --ry-rule: #2F3B48;
+  --ry-rule-faint: #1A222C;
+  --ry-shu: #E2185C;
+}

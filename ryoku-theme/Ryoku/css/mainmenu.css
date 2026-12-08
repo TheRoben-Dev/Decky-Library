@@ -1,0 +1,45 @@
+/* Ryoku — mainmenu.css  (MainMenu: the STEAM-button side menu)
+ * An ink panel with a hairline edge and the vermilion brush chip in its corner; the focused row inverts
+ * (bone fill, ink text), the current page carries a 2px bone bar.
+ * Steam's sheets load after CSS Loader's on this page → `.BasicUI` prefix everywhere.
+ * `mainmenu_Item` / `mainmenu_ActiveDot` have two hashes in CSS Loader's translation table and
+ * it injects the newer one, which some Steam builds don't use yet, so the older hash is matched
+ * by substring too (same workaround as Slate; drop it once Steam moves on).
+ */
+.BasicUI .mainmenu_Menu {
+  background-color: var(--ry-bg-0);
+  background-image: var(--ry-ticks);
+  background-position: var(--ry-ticks-pos);
+  background-size: var(--ry-ticks-size);
+  background-repeat: no-repeat;
+  border-right: var(--ry-hairline);
+  border-radius: 0 var(--ry-radius-lg) var(--ry-radius-lg) 0;   /* flush with the screen edge */
+  box-shadow: none;
+}
+.BasicUI :is(.mainmenu_Item, [class*="2w9TpQwxU7vcwaAbf3KGv"]) {
+  color: var(--ry-text-1);
+  border-radius: var(--ry-radius);
+}
+.BasicUI .mainmenu_Menu :is(.mainmenu_Item, [class*="2w9TpQwxU7vcwaAbf3KGv"]):is(.gpfocus, :hover) {
+  color: var(--ry-on-fill) !important;
+  background: var(--ry-active) !important;
+  box-shadow: none;
+}
+.BasicUI :is(.mainmenu_Item, [class*="2w9TpQwxU7vcwaAbf3KGv"]) :is(.mainmenu_ActiveDot, [class*="1uLVHdiiCg78BRnhqLxUID"]) {
+  background: var(--ry-shu);   /* the red dot of Ryoku's rail */
+  border-radius: var(--ry-pill);
+}
+.BasicUI .mainmenu_Menu :is(.mainmenu_Item, [class*="2w9TpQwxU7vcwaAbf3KGv"]):is(.gpfocus, :hover) :is(.mainmenu_ActiveDot, [class*="1uLVHdiiCg78BRnhqLxUID"]) {
+  background: var(--ry-on-fill);
+}
+.BasicUI .mainmenu_RunnningAppSeparator {
+  background: var(--ry-line);
+}
+/* In-game: game submenu column + overlay guides */
+.BasicUI [class*="RAI0lLN8sCtqCMI36rLiB"] { background-color: color-mix(in srgb, var(--ry-bg-0) 94%, transparent); }
+.BasicUI .overlayguides_OverlayGuidesHome .overlayguides_GuideList { background-color: var(--ry-bg-0); }
+.BasicUI .overlayguides_OverlayGuidesHome .overlayguides_GuideListItemBase {
+  background-color: var(--ry-bg-1);
+  border: var(--ry-hairline);
+  border-radius: var(--ry-radius);
+}

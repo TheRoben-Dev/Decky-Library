@@ -1,0 +1,179 @@
+{
+  "name": "Ryoku",
+  "author": "TheRoben-Dev",
+  "version": "v0.1.0",
+  "description": "Unofficial Game Mode theme in the style of Ryoku Linux (力と美のために, for the sake of power and beauty): warm bone type on pure black, one vermilion mark, the bone plate for whatever is focused, soft corners and pill toggles, Fraunces titles, JetBrains Mono data and Inter body. Original dithered sumi-e scenery (ink-wash ridges, a red sun) behind Home, Library and pages; the frame retints with the scene. Nothing animates. Covers Home, Library, game pages, Settings, menus, Quick Access, Friends & Chat, Store, Downloads, Search, Media, Achievements, keyboard and notifications, and re-skins every Decky-Library plugin. Options: backdrop, accent, font, hero art, plugin skin.",
+  "target": "System-Wide",
+  "manifest_version": 9,
+  "tabs": {
+    "sp": [
+      "bigpicture"
+    ],
+    "menu": [
+      "MainMenu"
+    ],
+    "qam": [
+      "QuickAccess"
+    ],
+    "toasts": [
+      "notificationtoasts_.*"
+    ],
+    "web": [
+      "store"
+    ],
+    "all": [
+      "bigpicture",
+      "MainMenu",
+      "QuickAccess",
+      "notificationtoasts_.*"
+    ],
+    "default": [
+      "all",
+      "web"
+    ]
+  },
+  "inject": {
+    "css/tokens.css": [],
+    "css/fonts.css": [],
+    "css/accents.css": [
+      "sp",
+      "menu",
+      "qam"
+    ],
+    "css/controls.css": [
+      "sp",
+      "menu",
+      "qam"
+    ],
+    "css/labels.css": [
+      "sp",
+      "menu",
+      "qam"
+    ],
+    "css/canvas.css": [
+      "sp"
+    ],
+    "css/shell.css": [
+      "sp"
+    ],
+    "css/home.css": [
+      "sp"
+    ],
+    "css/mainmenu.css": [
+      "menu"
+    ],
+    "css/qam.css": [
+      "qam"
+    ],
+    "css/toasts.css": [
+      "sp",
+      "qam",
+      "toasts"
+    ],
+    "css/chat.css": [
+      "sp",
+      "qam"
+    ],
+    "css/pages.css": [
+      "sp",
+      "menu",
+      "qam"
+    ],
+    "css/keyboard.css": [
+      "sp"
+    ],
+    "css/store.css": [
+      "web"
+    ]
+  },
+  "patches": {
+    "Backdrop": {
+      "type": "dropdown",
+      "default": "Ink sun",
+      "values": {
+        "Ink sun": {},
+        "Blue hour": {
+          "css/options/scene-blue-hour.css": []
+        },
+        "Red field": {
+          "css/options/scene-red-field.css": []
+        },
+        "Plain black": {
+          "css/options/backdrop-plain.css": [
+            "sp"
+          ]
+        }
+      }
+    },
+    "Accent": {
+      "type": "dropdown",
+      "default": "Scene",
+      "values": {
+        "Scene": {},
+        "Vermilion": {
+          "css/options/accent-vermilion.css": []
+        },
+        "Rose": {
+          "css/options/accent-rose.css": []
+        },
+        "Gold": {
+          "css/options/accent-gold.css": []
+        },
+        "Bone": {
+          "css/options/accent-bone.css": []
+        }
+      }
+    },
+    "Font": {
+      "type": "dropdown",
+      "default": "Ryoku",
+      "values": {
+        "Ryoku": {
+          "css/type.css": [
+            "sp",
+            "menu",
+            "qam"
+          ],
+          "css/options/font-body.css": [
+            "sp",
+            "menu",
+            "qam",
+            "toasts"
+          ]
+        },
+        "Labels only": {
+          "css/type.css": [
+            "sp",
+            "menu",
+            "qam"
+          ]
+        },
+        "Steam default": {}
+      }
+    },
+    "Hero art": {
+      "type": "dropdown",
+      "default": "Ink wash",
+      "values": {
+        "Ink wash": {},
+        "Colour": {
+          "css/options/hero-colour.css": [
+            "sp"
+          ]
+        }
+      }
+    },
+    "Plugin skin": {
+      "type": "dropdown",
+      "default": "Ryoku",
+      "values": {
+        "Ryoku": {
+          "css/plugin-skin.css": [
+            "all"
+          ]
+        },
+        "Nightgrid": {}
+      }
+    }
+  }
+}

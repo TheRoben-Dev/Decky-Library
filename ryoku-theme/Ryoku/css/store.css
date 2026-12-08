@@ -1,0 +1,152 @@
+/* Ryoku — store.css  (CSS Loader "store" target: store.steampowered.com + steamcommunity.com tabs)
+ * The Store is a website shown inside Game Mode. Scoped to `html.GamepadMode` (doubled for 0,2,1: a
+ * Store update in Nov 2026 raised some of its own selectors above a single prefix), so the desktop
+ * client's store window is untouched.
+ * Approach: the Store resolves its Gaming Mode palette from variables on <html>; overriding those
+ * re-tints most of the new React store in one place. A few React-module classes have no stable name and
+ * are matched by hash substring (`[class*="…-"]`): if Valve renames them the rule simply stops matching.
+ * Prices, discount green, review scores and Deck-compat status colors are information and stay as-is.
+ * The bundled font isn't reachable from the store's origin, so the store keeps Steam's fonts.
+ */
+html.GamepadMode.GamepadMode {
+  --gpBackground-DarkHard: color-mix(in srgb, var(--ry-bg-0) 80%, transparent);
+  --gpBackground-DarkMedium: color-mix(in srgb, var(--ry-bg-0) 60%, transparent);
+  --gpBackground-DarkSoft: color-mix(in srgb, var(--ry-bg-0) 40%, transparent);
+  --gpBackground-DarkSofter: color-mix(in srgb, var(--ry-bg-0) 20%, transparent);
+  --gpBackground-LightSofter: color-mix(in srgb, var(--ry-text-0) 6%, transparent);
+  --gpBackground-LightSoft: color-mix(in srgb, var(--ry-line) 70%, transparent);
+  --gpBackground-LightMedium: color-mix(in srgb, var(--ry-text-1) 40%, transparent);
+  --gpBackground-LightHard: color-mix(in srgb, var(--ry-text-1) 55%, transparent);
+  --gpStoreDarkestGrey: var(--ry-bg-0);
+  --gpStoreDarkerGrey: var(--ry-bg-1);
+  --gpStoreDarkGrey: var(--ry-bg-2);
+  --gpStoreGrey: color-mix(in srgb, var(--ry-text-1) 45%, var(--ry-line));
+  --gpStoreLightGrey: var(--ry-text-1);
+  --gpGradient-StoreBackground: linear-gradient(180deg, var(--ry-bg-2) 0%, var(--ry-bg-0) 80%);
+  --gpColor-Blue: color-mix(in srgb, var(--ry-data) 55%, black);
+  --gpColor-BlueHi: var(--ry-data);
+  --gpColor-ChalkyBlue: color-mix(in srgb, var(--ry-data) 60%, white);
+  --gpColor-DustyBlue: color-mix(in srgb, var(--ry-data) 40%, var(--ry-text-1));
+  --gpColor-Green: color-mix(in srgb, var(--ry-ok) 45%, black);
+  --gpColor-GreenHi: var(--ry-ok);
+  --color-greyneutral-2: var(--ry-bg-0);
+  --color-greyneutral-4: var(--ry-bg-1);
+  --color-greyneutral-6: var(--ry-bg-2);
+  --color-greyneutral-8: var(--ry-line);
+  --color-blue-8: color-mix(in srgb, var(--ry-data) 55%, black);
+}
+
+/* Canvas */
+html.GamepadMode.GamepadMode body {
+  background-color: var(--ry-bg-0);
+  color: var(--ry-text-0);
+}
+html.GamepadMode.GamepadMode :is(.page_content.middle_page, .block_content.page_content) {
+  background-color: color-mix(in srgb, var(--ry-bg-0) 85%, transparent);
+}
+html.GamepadMode.GamepadMode .game_background_lighten {
+  background: radial-gradient(1000px 153px at 50% top, var(--ry-bg-2), transparent);
+}
+html.GamepadMode.GamepadMode :is(.react_landing_background, .ContentHubSalePage .SaleCustomCSS) {
+  background-color: var(--ry-bg-0);
+}
+
+/* Store top nav and wishlist header (navy radials) */
+html.GamepadMode.GamepadMode :is([class*="XLbP8xOkCYw-"], [class*="WCG-2-OYepA-"]) {
+  background-image: none;
+  background-color: var(--ry-bg-1);
+  box-shadow: inset 0 -1px 0 var(--ry-line);
+}
+
+/* Focus ring (one overlay element that follows focus, like Steam's) */
+html.GamepadMode.GamepadMode [class*="bXqaBMkoZYQ-"] {
+  border-color: var(--ry-active) !important;
+  outline-color: var(--ry-active) !important;
+  border-radius: var(--ry-radius) !important;
+  box-shadow: none !important;
+}
+
+/* Capsules and panels: flat dark surfaces with hairlines instead of blue glass */
+html.GamepadMode.GamepadMode :is(.store_main_capsule, .sale_capsule, .community_recommendation_capsule, .community_recommendation_app) {
+  border-radius: var(--ry-radius);
+  overflow: hidden;
+}
+html.GamepadMode.GamepadMode .store_main_capsule .info,
+html.GamepadMode.GamepadMode .home_discount_games_ctn,
+html.GamepadMode.GamepadMode .sale_capsule :is(.creator_capsule_ctn, .deep_dive_key_tags, .recently_updated_desc) {
+  background: var(--ry-bg-1);
+  box-shadow: none;
+}
+html.GamepadMode.GamepadMode .community_recommendation_app { background-color: var(--ry-bg-1); }
+html.GamepadMode.GamepadMode .ds_steam_deck_compat { background-color: color-mix(in srgb, var(--ry-bg-0) 75%, transparent); }
+html.GamepadMode.GamepadMode .ds_flag:is(.ds_wishlist_flag, .ds_owned_flag) {
+  background-color: var(--ry-data);
+  color: var(--ry-on-fill);
+}
+html.GamepadMode.GamepadMode .tab_row_item { border-radius: var(--ry-radius); }
+html.GamepadMode.GamepadMode .tab_row_item.focus {
+  background-color: color-mix(in srgb, var(--ry-active) 14%, var(--ry-bg-1));
+  box-shadow: inset 2px 0 0 var(--ry-active);
+}
+html.GamepadMode.GamepadMode .LoadingThrobber .Bar { background-color: var(--ry-data); }
+html.GamepadMode.GamepadMode [class*="x8jWPgfdVoI-"] { background-color: var(--ry-data); color: var(--ry-on-fill); }  /* NEW chip */
+html.GamepadMode.GamepadMode [class*="maxz19gKOQc-"] {  /* calendar day column */
+  background-image: none;
+  background-color: var(--ry-bg-1);
+  border: var(--ry-hairline);
+}
+
+/* Game page (React): info panels, purchase box, tags, sidebar rows */
+html.GamepadMode.GamepadMode [class*="alRCY87ae-s-"] { background-color: color-mix(in srgb, var(--ry-bg-0) 60%, transparent); }
+html.GamepadMode.GamepadMode :is([class*="icJTR-r-wDw-"], [class*="FneGtSBNXCI-"]) {
+  background: var(--ry-bg-1);
+  border: var(--ry-hairline);
+  border-top: 1px solid var(--ry-frame);
+  border-radius: var(--ry-radius);
+}
+html.GamepadMode.GamepadMode :is([class*="bEoYeP62vKg-"], [class*="_3qdZjzvKgfw-"]) {  /* tag chips */
+  background-color: transparent;
+  border: 1px solid var(--ry-line);
+  border-radius: var(--ry-radius);
+  color: var(--ry-text-1);
+}
+html.GamepadMode.GamepadMode :is([class*="vEPSMT4v-yc-"], [class*="RAdU2xWu3-4-"], [class*="yDw9gqlgbxM-"], [class*="ftI4LxM9C-k-"], [class*="k4U-U7-NtBA-"]) {
+  background-color: var(--ry-bg-1);
+  border-radius: var(--ry-radius);
+}
+html.GamepadMode.GamepadMode [class*="dA19VXylzCQ-"] { background-color: var(--ry-bg-2); }
+html.GamepadMode.GamepadMode :is([class*="GeWSoC6e568-"], [class*="WGUFkBLPn8E-"], [class*="heKA7rr02xo-"]) { color: var(--ry-data); }
+html.GamepadMode.GamepadMode [class*="onLSYXBtvEU-"] { color: var(--ry-text-0); }
+html.GamepadMode.GamepadMode [class*="PvkZ1H4YD7c-"] { color: var(--ry-text-1); border-color: var(--ry-line); }
+html.GamepadMode.GamepadMode [class*="BffT7IQWKYg-"][class*="eBjRkRA8NpA-"] { background-color: var(--ry-data); }  /* trailer progress */
+html.GamepadMode.GamepadMode .OtherEvents_EventCtn {
+  background: var(--ry-bg-1);
+  border: var(--ry-hairline);
+}
+
+/* Dialogs (Deck compatibility etc.) */
+html.GamepadMode.GamepadMode .DialogContent {
+  background-color: var(--ry-bg-1);
+  border: 1px solid var(--ry-line);
+  border-top: 2px solid var(--ry-active);
+  border-radius: var(--ry-radius);
+}
+html.GamepadMode.GamepadMode :is(.DeckVerifiedModalDialogClient, .DeckVerifiedModalDialog) .DialogContent._DialogLayout {
+  background: var(--ry-bg-1) !important;   /* Steam forces #0e141b with !important here */
+}
+
+/* Buttons */
+html.GamepadMode.GamepadMode :is(.btnv6_blue_hoverfade, .btnv6_blue_hoverfade > span) {
+  background: var(--ry-bg-2);
+  border-radius: var(--ry-radius);
+}
+html.GamepadMode.GamepadMode [class*="j8iZOirRLc8-"] { border-radius: var(--ry-radius); }
+
+/* Discovery queue widget */
+html.GamepadMode.GamepadMode :is([class*="q6mo6TFfdDs-"], [class*="tyZYjXnErOU-"]) { background-color: var(--ry-bg-1); }
+html.GamepadMode.GamepadMode [class*="dycaOmod9zw-"] { background-image: linear-gradient(77deg, var(--ry-bg-2) 0%, var(--ry-bg-1) 60%, transparent 80%); }
+
+/* Steam Community pages in Game Mode (profiles, guides, workshop): page backgrounds only */
+html.GamepadMode.GamepadMode .responsive_page_template_content {
+  background-color: var(--ry-bg-0);
+}

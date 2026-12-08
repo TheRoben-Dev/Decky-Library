@@ -1,0 +1,27 @@
+/* Ryoku — type.css  (Font: "Ryoku" and "Labels only"; bigpicture, MainMenu, QuickAccess)
+ * Faces only: sizes, weights, case and spacing stay Steam's.
+ *   Fraunces          display: page and dialog titles, the clock
+ *   JetBrains Mono    data and labels: tabs, counts, section labels, footer, values, menus
+ * `.BasicUI x, .BasicUI x *` so the face also reaches Steam's inner spans, and it outranks
+ * the body rule in options/font-body.css (0,0,4).
+ */
+.BasicUI :is(.quickaccessmenu_Title, .gamepaddialog_GamepadDialogContent .DialogHeader, .header_Clock),
+.BasicUI :is(.quickaccessmenu_Title, .gamepaddialog_GamepadDialogContent .DialogHeader, .header_Clock) *:not(svg):not(svg *) {
+  font-family: var(--ry-font-display) !important;
+}
+.BasicUI :is(.gamepadtabbedpage_Tab, .gamepadtabbedpage_TabCount, .footer_BasicFooter, .footer_QuickAccessFooter,
+             .mainmenu_Menu, .gamepadpagedsettings_PagedSettingsDialog_PageListItem, .DialogControlsSectionHeader,
+             .gamepadhomerecentgames_RecentGamesHeaderLabel, .homestorecarousel_Header,
+             .gamepadslider_DescriptionValue, .gamepadslider_EditableValue, .progressbar_ProgressBar,
+             .gamepadcontextmenu_MenuSectionHeader, .downloads_Title, .downloads_Count,
+             .achievementspage_AchievementGlobalPercentage, .achievementslist_AchievementGlobalPercentage,
+             .achievementspage_UnlockDate, .achievementslist_UnlockDate),
+.BasicUI :is(.gamepadtabbedpage_Tab, .gamepadtabbedpage_TabCount, .footer_BasicFooter, .footer_QuickAccessFooter,
+             .mainmenu_Menu, .gamepadpagedsettings_PagedSettingsDialog_PageListItem, .DialogControlsSectionHeader,
+             .gamepadhomerecentgames_RecentGamesHeaderLabel, .homestorecarousel_Header,
+             .gamepadslider_DescriptionValue, .gamepadslider_EditableValue, .progressbar_ProgressBar,
+             .gamepadcontextmenu_MenuSectionHeader, .downloads_Title, .downloads_Count,
+             .achievementspage_AchievementGlobalPercentage, .achievementslist_AchievementGlobalPercentage,
+             .achievementspage_UnlockDate, .achievementslist_UnlockDate) *:not(svg):not(svg *) {
+  font-family: var(--ry-font-mono) !important;
+}

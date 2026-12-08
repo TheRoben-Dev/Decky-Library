@@ -1,0 +1,11 @@
+/* Ryoku — options/font-body.css  (Font: "Ryoku")
+ * Inter for all other UI text. Titles and labels keep their faces (type.css outranks this).
+ * SVG icons are untouched. Decky-Library plugin pages choose their own faces (mono data, display
+ * titles through the plugin skin), so their subtrees are skipped and only inherit Inter as a base.
+ */
+html body *:not(svg):not(svg *):not(:is(.al-page, .ep-page, .ga-page, .gl-page, .il-page) *) {
+  font-family: var(--ry-font-body) !important;
+}
+html :is(.al-page, .ep-page, .ga-page, .gl-page, .il-page) {
+  font-family: var(--ry-font-body);
+}
