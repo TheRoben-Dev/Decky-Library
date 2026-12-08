@@ -172,6 +172,13 @@ class Dossier(unittest.TestCase):
         self.assertEqual(cat["dossier-theme"]["name"], "Dossier")
 
 
+class Ryoku(unittest.TestCase):
+    def test_catalog_kind_and_name(self):
+        cat = releases.catalog([release("ryoku-theme-v0.1.0", zipname="Ryoku.zip", title="Ryoku theme v0.1.0")])
+        self.assertEqual(cat["ryoku-theme"]["kind"], "theme")
+        self.assertEqual(cat["ryoku-theme"]["name"], "Ryoku")
+
+
 class Lowpoly(unittest.TestCase):
     def lp_zip(self, version="v0.1.0", folder="Lowpoly", name="Lowpoly"):
         return make_zip({f"{folder}/theme.json": json.dumps({"name": name, "version": version, "manifest_version": 9}),

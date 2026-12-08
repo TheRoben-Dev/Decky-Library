@@ -1,0 +1,4 @@
+/* Ryoku — options/accent-rose.css  (Accent: Rose; overrides the Backdrop's own accent) */
+html:root:root {
+  --ry-shu: #E2185C;
+}

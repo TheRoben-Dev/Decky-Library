@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Ryoku preview mock</title>
+<!-- Mock-up for the README preview: a hand-built stand-in for Steam's Game Mode DOM using CSS Loader's
+     stable class names, with the real theme CSS loaded on top (render.js maps /themes_custom/Ryoku/
+     to ../../Ryoku/). Layout here is the mock's own; the colours, frames and type are the theme's. -->
+<style>
+  /* ── mock layout only (stands in for Steam's own stylesheet) ── */
+  html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; color: #dcdedf; font: 15px "Motiva Sans", Arial, sans-serif; background: #0e141b; }
+  .BasicUI { position: relative; width: 1280px; height: 720px; }
+  .header_Header { position: absolute; left: 0; right: 0; top: 0; height: 40px; display: flex; align-items: center; gap: 6px; padding: 0 14px; box-sizing: border-box; z-index: 3; }
+  .header_HeaderItem { width: 34px; height: 30px; display: grid; place-items: center; color: #b8bcbf; }
+  .header_Clock { margin-left: auto; font-size: 15px; }
+  .grow { flex: 1; }
+  .gamepadpagedsettings_PagedSettingsDialog { position: absolute; inset: 40px 0 44px 0; display: flex; }
+  .gamepadpagedsettings_PagedSettingsDialog_PageListColumn { width: 220px; padding: 66px 14px 0 24px; box-sizing: border-box; }
+  .gamepadpagedsettings_PagedSettingsDialog_PageListItem { padding: 10px 12px; font-size: 15px; margin-bottom: 2px; display: flex; gap: 10px; align-items: center; }
+  .gamepadpagedsettings_PagedSettingDialog_ContentColumn { width: 560px; padding: 18px 26px 0; box-sizing: border-box; }
+  .gamepadtabbedpage_TabsRowScroll { position: absolute; left: 0; right: 0; top: 40px; height: 42px; display: flex; justify-content: center; gap: 6px; z-index: 2; }
+  .gamepadtabbedpage_Tab { padding: 10px 16px; font-size: 15px; display: flex; gap: 8px; align-items: center; }
+  .gamepadtabbedpage_TabCount { font-size: 11px; padding: 1px 6px; }
+  .DialogHeader { font-size: 28px; margin: 34px 0 10px; }
+  .DialogControlsSectionHeader { font-size: 12px; text-transform: uppercase; margin: 18px 0 6px; letter-spacing: .04em; }
+  .gamepaddialog_Field { position: relative; display: flex; align-items: center; padding: 11px 14px; }
+  .gamepaddialog_Field::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 0; height: 1px; }
+  .lbl { flex: 1; }
+  .gamepaddialog_FieldLabel { font-size: 15px; }
+  .gamepaddialog_FieldDescription { font-size: 12px; margin-top: 3px; }
+  .gamepaddialog_ToggleRail { position: relative; width: 42px; height: 20px; overflow: hidden; }
+  .gamepaddialog_ToggleRail::before { content: ""; position: absolute; inset: 0; opacity: 0; }
+  .gamepaddialog_On .gamepaddialog_ToggleRail::before { opacity: 1; }
+  .gamepaddialog_ToggleSwitch { position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; }
+  .gamepaddialog_On .gamepaddialog_ToggleSwitch { left: 25px; }
+  .gamepadslider_SliderTrack { position: relative; width: 190px; height: 4px; background: #3d4450; }
+  .gamepadslider_SliderTrack::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 62%; background: var(--left-track-color); }
+  .gamepadslider_SliderHandle { position: absolute; left: 62%; top: -7px; width: 10px; height: 18px; margin-left: -5px; }
+  .gamepadslider_DescriptionValue { width: 46px; text-align: right; margin-left: 14px; font-size: 14px; }
+  .row { display: flex; gap: 10px; margin-top: 14px; }
+  button.DialogButton { font: inherit; font-size: 14px; padding: 9px 20px; min-width: 110px; }
+  .drive { margin-top: 14px; }
+  .drivebar { display: flex; height: 12px; }
+  .drivebar > div { height: 100%; }
+  .drivecap { display: flex; justify-content: space-between; font-size: 12px; margin-top: 6px; color: #8b929a; }
+  .gamepadcontextmenu_contextMenuContents { position: absolute; left: 806px; top: 404px; width: 232px; padding: 12px 0; z-index: 4; }
+  .gamepadcontextmenu_contextMenuItem { padding: 9px 20px; font-size: 15px; }
+  .gamepadcontextmenu_ContextMenuSeparator { height: 1px; margin: 6px 0; }
+  .covers { position: absolute; left: 806px; top: 112px; display: flex; gap: 12px; }
+  .appportrait_LibraryItemBox { width: 102px; height: 153px; outline: 2px solid transparent; outline-offset: 2px; }
+  .libraryassetimage_Container { width: 100%; height: 100%; }
+  .art { width: 100%; height: 100%; }
+  .footer_BasicFooter { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; display: flex; justify-content: flex-end; align-items: center; gap: 22px; padding: 0 22px; font-size: 13px; box-sizing: border-box; }
+  .glyph { display: inline-grid; place-items: center; width: 18px; height: 18px; border: 1px solid currentColor; border-radius: 50%; font-size: 10px; margin-right: 6px; }
+  .appactionbutton_ButtonChild { display: inline-flex; align-items: center; gap: 10px; padding: 12px 34px; font-size: 18px; }
+  .playwrap { position: absolute; left: 806px; top: 300px; display: flex; gap: 12px; align-items: center; }
+  .playmeta { font-size: 12px; }
+  .focusring_FocusRing { position: absolute; pointer-events: none; }
+</style>
+<link rel="stylesheet" href="../../Ryoku/css/tokens.css">
+<link rel="stylesheet" href="../../Ryoku/css/fonts.css">
+<link rel="stylesheet" href="../../Ryoku/css/plugin-skin.css">
+<link rel="stylesheet" href="../../Ryoku/css/accents.css">
+<link rel="stylesheet" href="../../Ryoku/css/controls.css">
+<link rel="stylesheet" href="../../Ryoku/css/labels.css">
+<link rel="stylesheet" href="../../Ryoku/css/canvas.css">
+<link rel="stylesheet" href="../../Ryoku/css/shell.css">
+<link rel="stylesheet" href="../../Ryoku/css/pages.css">
+<link rel="stylesheet" href="../../Ryoku/css/type.css">
+<link rel="stylesheet" href="../../Ryoku/css/options/font-body.css">
+</head>
+<body>
+<div class="BasicUI">
+  <div class="header_Header header_HeaderOpaque">
+    <div class="header_HeaderItem">⌂</div><div class="header_HeaderItem">⌕</div>
+    <div class="header_Clock">17:42</div>
+  </div>
+  <div class="gamepadtabbedpage_TabsRowScroll">
+    <div class="gamepadtabbedpage_Tab">Library <span class="gamepadtabbedpage_TabCount">318</span></div>
+    <div class="gamepadtabbedpage_Tab">Store</div>
+    <div class="gamepadtabbedpage_Tab gamepadtabbedpage_Selected">Settings</div>
+  </div>
+
+  <div class="gamepadpagedsettings_PagedSettingsDialog">
+    <div class="gamepadpagedsettings_PagedSettingsDialog_PageListColumn">
+      <div class="gamepadpagedsettings_PagedSettingsDialog_PageListItem">System</div>
+      <div class="gamepadpagedsettings_PagedSettingsDialog_PageListItem">Controller</div>
+      <div class="gamepadpagedsettings_PagedSettingsDialog_PageListItem gamepadpagedsettings_Active">Display</div>
+      <div class="gamepadpagedsettings_PagedSettingsDialog_PageListItem">Audio</div>
+      <div class="gamepadpagedsettings_PagedSettingsDialog_PageListItem">Storage</div>
+    </div>
+    <div class="gamepadpagedsettings_PagedSettingDialog_ContentColumn">
+      <div class="gamepaddialog_GamepadDialogContent"><div class="DialogHeader">Display</div></div>
+      <div class="gamepaddialog_Field gamepaddialog_HighlightOnFocus gpfocus gamepaddialog_WithBottomSeparatorThick gamepaddialog_Toggle gamepaddialog_On">
+        <div class="lbl"><div class="gamepaddialog_FieldLabel">Enable HDR</div><div class="gamepaddialog_FieldDescription">Requires a game that supports HDR output.</div></div>
+        <div class="gamepaddialog_ToggleRail"><div class="gamepaddialog_ToggleSwitch"></div></div>
+      </div>
+      <div class="gamepaddialog_Field gamepaddialog_HighlightOnFocus gamepaddialog_WithBottomSeparatorThick gamepaddialog_Toggle">
+        <div class="lbl"><div class="gamepaddialog_FieldLabel">Adaptive brightness</div></div>
+        <div class="gamepaddialog_ToggleRail"><div class="gamepaddialog_ToggleSwitch"></div></div>
+      </div>
+      <div class="gamepaddialog_Field gamepaddialog_HighlightOnFocus gamepaddialog_WithBottomSeparatorThick">
+        <div class="lbl"><div class="gamepaddialog_FieldLabel">Brightness</div></div>
+        <div class="gamepadslider_SliderTrack"><div class="gamepadslider_SliderHandle"></div></div>
+        <div class="gamepadslider_DescriptionValue">62 %</div>
+      </div>
+      <div class="DialogControlsSectionHeader">Storage</div>
+      <div class="drive">
+        <div class="drivebar"><div class="contentmanagement_DriveUsageGames" style="width:46%"></div><div class="contentmanagement_DriveUsageWorkshop" style="width:9%"></div><div class="contentmanagement_DriveUsageFreeSpace" style="flex:1"></div></div>
+        <div class="drivecap gamepaddialog_FieldDescription"><span>Games 236 GB · Workshop 46 GB</span><span>Free 230 GB</span></div>
+      </div>
+      <div class="row">
+        <button class="DialogButton">Reset</button>
+        <button class="DialogButton Primary gpfocus">Apply</button>
+        <button class="DialogButton" disabled>Calibrate</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="covers">
+    <div class="appportrait_LibraryItemBox gpfocus"><div class="libraryassetimage_Container"><div class="art" style="background:linear-gradient(160deg,#5b6a73,#1d2328 70%)"></div></div></div>
+    <div class="appportrait_LibraryItemBox"><div class="libraryassetimage_Container"><div class="art" style="background:linear-gradient(200deg,#7d5a46,#231a15 70%)"></div></div></div>
+    <div class="appportrait_LibraryItemBox"><div class="libraryassetimage_Container libraryassetimage_GreyBackground"></div></div>
+    <div class="appportrait_LibraryItemBox"><div class="libraryassetimage_Container"><div class="art" style="background:linear-gradient(170deg,#4c5a49,#151a14 70%)"></div></div></div>
+  </div>
+
+  <div class="playwrap">
+    <div class="appactionbutton_Green"><div class="appactionbutton_ButtonChild">▶&nbsp;Play</div></div>
+    <div class="playmeta gamepaddialog_FieldDescription">Last played today<br>Play time 41.2 h</div>
+  </div>
+
+  <div class="gamepadcontextmenu_contextMenuContents">
+    <div class="gamepadcontextmenu_contextMenuItem">Add to Favorites</div>
+    <div class="gamepadcontextmenu_contextMenuItem gamepadcontextmenu_Focused">Properties…</div>
+    <div class="gamepadcontextmenu_contextMenuItem">Manage</div>
+    <div class="gamepadcontextmenu_ContextMenuSeparator"></div>
+    <div class="gamepadcontextmenu_contextMenuItem">Uninstall</div>
+  </div>
+
+  <div class="footer_BasicFooter"><span><span class="glyph">A</span>Select</span><span><span class="glyph">B</span>Back</span></div>
+</div>
+</body></html>

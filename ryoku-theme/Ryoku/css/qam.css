@@ -1,0 +1,77 @@
+/* Ryoku — qam.css  (QuickAccess: the … menu, Decky's panel lives here too)
+ * Steam's sheets load after CSS Loader's on this page → `.BasicUI` prefix everywhere.
+ */
+.BasicUI .quickaccessmenu_QuickAccessMenu,
+.BasicUI .quickaccessmenu_Title {
+  background-color: var(--ry-bg-0);
+}
+/* The panel: the vermilion brush chip in its corner (a background layer; no extra elements) */
+.BasicUI .quickaccessmenu_QuickAccessMenu {
+  background-image: var(--ry-ticks);
+  background-position: var(--ry-ticks-pos);
+  background-size: var(--ry-ticks-size);
+  background-repeat: no-repeat;
+}
+.BasicUI .quickaccessmenu_Title {
+  box-shadow: inset 0 -1px 0 var(--ry-line);   /* replaces Steam's navy glow band */
+  color: var(--ry-text-0);
+}
+.BasicUI .quickaccessmenu_QuickAccessMenu .quickaccessmenu_Menu::before,
+.BasicUI .quickaccessmenu_QuickAccessMenu .quickaccessmenu_Menu::after {
+  background: var(--ry-frame);
+}
+
+/* Tab rail (left icons) */
+.BasicUI .quickaccessmenu_Tab {
+  border-radius: var(--ry-radius);
+}
+/* Current tab: 2px bone bar on the panel side; focused tab inverts */
+@keyframes ry-qa-tab-select {
+  0%, 100% { background: var(--ry-sel-fill); }
+}
+.BasicUI .quickaccessmenu_Tab.quickaccessmenu_Tab.quickaccessmenu_Selected {
+  background-color: var(--ry-sel-fill);
+  box-shadow: inset -2px 0 0 var(--ry-active);
+  animation-name: ry-qa-tab-select;
+}
+.BasicUI .quickaccessmenu_Tab.gpfocus {
+  background: var(--ry-active) !important;
+  color: var(--ry-on-fill) !important;
+  box-shadow: none !important;
+}
+.BasicUI .quickaccessmenu_Tab.quickaccessmenu_Selected:not(.gpfocus) svg {
+  color: var(--ry-active) !important;
+}
+.BasicUI .quickaccessmenu_Tab.gpfocus svg {
+  color: var(--ry-on-fill) !important;
+}
+
+/* Friends list */
+.BasicUI .GamepadMode.friendlist,
+.BasicUI .GamepadMode .multiChatDialog {
+  background: var(--ry-bg-1);
+}
+.BasicUI .GamepadMode .insetshadow_FriendListInsetShadowTop {
+  background: linear-gradient(to bottom, var(--ry-bg-1) 0%, transparent 100%);
+}
+.BasicUI .friendGroup.friendGroup:is(.taggedGroup, .gameGroup),
+.BasicUI .FriendsListContent .friendlistListContainer .friendGroup.friendGroup.offlineFriends {
+  border-top-color: var(--ry-line);
+}
+
+/* Decky plugin pages: Decky renders the plugin's title inside Steam's Quick Access title, and
+ * plugins (incl. Decky itself) give their own title element the same class
+ * (`staticClasses.Title` = quickaccessmenu_Title). Without this the nested copy got its own
+ * background, glow band, text shadow and slide-in, so the title bar showed twice side by
+ * side. Only the outer title keeps the Ryoku decoration. */
+.BasicUI .quickaccessmenu_Title .quickaccessmenu_Title {
+  background: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  animation: none !important;
+}
+.BasicUI .quickaccessmenu_Title .quickaccessmenu_Title::before,
+.BasicUI .quickaccessmenu_Title .quickaccessmenu_Title::after {
+  content: none !important;
+  animation: none !important;
+}

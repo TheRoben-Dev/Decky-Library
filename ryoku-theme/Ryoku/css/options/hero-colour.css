@@ -1,0 +1,4 @@
+/* Ryoku — options/hero-colour.css  (Hero art: Colour) */
+html:root .BasicUI {
+  --ry-hero-filter: brightness(.5) saturate(.85);
+}

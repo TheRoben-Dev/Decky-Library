@@ -1,0 +1,5 @@
+/* Ryoku — options/accent-bone.css  (Accent: Bone; overrides the Backdrop's own accent) */
+html:root:root {
+  --ry-shu: #EAE0D0;
+  --ry-on-shu: #000000;
+}

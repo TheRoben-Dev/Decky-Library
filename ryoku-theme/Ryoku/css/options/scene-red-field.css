@@ -1,0 +1,11 @@
+/* Ryoku — options/scene-red-field.css  (Backdrop: Red field)
+ * Ink ridges and a black sun on a red field. Inks lean red; the mark lifts to a brighter vermilion
+ * so Play still stands out against the field. */
+html:root {
+  --ry-backdrop: url("/themes_custom/Ryoku/images/red-field.png");
+  --ry-ink-1: #100506;
+  --ry-ink-2: #22090B;
+  --ry-rule: #4A2023;
+  --ry-rule-faint: #2A1214;
+  --ry-shu: #FF4936;
+}

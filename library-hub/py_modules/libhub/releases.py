@@ -29,6 +29,7 @@ THEMES = {
     THEME_ID: "Nightgrid",
     "lowpoly-theme": "Lowpoly",
     "dossier-theme": "Dossier",
+    "ryoku-theme": "Ryoku",
 }
 SELF_ID = "library-hub"
 # Released once, now replaced by Library Hub: never offered for install.

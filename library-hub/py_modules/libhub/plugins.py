@@ -26,6 +26,7 @@ DEPENDENCIES = {
     "nightgrid-theme": [{"kind": "decky", "name": CSS_LOADER}],
     "lowpoly-theme": [{"kind": "decky", "name": CSS_LOADER}],
     "dossier-theme": [{"kind": "decky", "name": CSS_LOADER}],
+    "ryoku-theme": [{"kind": "decky", "name": CSS_LOADER}],
     "vex-performance": [{"kind": "steam", "appid": 993090, "name": "Lossless Scaling",
                          "why": "needed for frame generation"}],
 }

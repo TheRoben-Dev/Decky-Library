@@ -1,0 +1,4 @@
+/* Ryoku — options/backdrop-plain.css  (Backdrop: Plain black) */
+html:root {
+  --ry-backdrop: none;
+}

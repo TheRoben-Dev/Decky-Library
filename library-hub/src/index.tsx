@@ -179,7 +179,7 @@ function Content() {
         {s && !s.cssLoader && (
           <>
             <PanelSectionRow>
-              <div style={warn}>CSS Loader isn't installed. The Nightgrid, Lowpoly and Dossier themes need it.</div>
+              <div style={warn}>CSS Loader isn't installed. The Nightgrid, Lowpoly, Dossier and Ryoku themes need it.</div>
             </PanelSectionRow>
             <PanelSectionRow>
               <ButtonItem layout="below" disabled={busy}

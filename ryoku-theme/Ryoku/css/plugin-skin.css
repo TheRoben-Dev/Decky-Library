@@ -1,0 +1,38 @@
+/* Ryoku — plugin-skin.css  (Plugin skin: Ryoku; every tab)
+ * The Decky-Library plugins draw their own UI with the Nightgrid token contract:
+ * var(--ng-data, #00E5FF), var(--ng-glow, 1) and friends, the fallback being their Nightgrid look.
+ * Defining the tokens here re-skins every plugin (Quick Access panels and full pages) while Ryoku
+ * is active. Plugin skin = Nightgrid skips this file, and with the theme off nothing is defined, so
+ * the plugins look as they always did. Values only: no plugin markup or layout is touched.
+ */
+:root {
+  --ng-bg-0: var(--ry-ink-0);
+  --ng-bg-1: var(--ry-ink-1);
+  --ng-bg-2: var(--ry-ink-2);
+  --ng-line: var(--ry-rule-faint);
+  --ng-text-0: var(--ry-bone);
+  --ng-text-1: var(--ry-bone-2);
+  --ng-active: var(--ry-bone);
+  --ng-data: var(--ry-bone);
+  --ng-accent: var(--ry-shu);
+  --ng-ok: var(--ry-bone);
+  --ng-warn: var(--ry-shu);
+  --ng-danger: var(--ry-shu);
+  --ng-mint: var(--ry-bone-2);
+  --ng-on-fill: var(--ry-ink-0);
+  --ng-radius: var(--ry-radius);
+  --ng-hairline: 1px solid var(--ry-rule);
+  --ng-font-mono: var(--ry-font-mono);
+  /* Plugin skin switches (plugins default to Nightgrid when these are unset) */
+  --ng-glow: 0;                              /* hairlines replace glow */
+  --ng-lift: 0;                              /* focused tiles don't grow */
+  --ng-primary-hot: var(--ry-shu);        /* focused primary button: vermilion */
+  --ng-primary-hot-text: var(--ry-on-shu);
+  --ng-font-display: var(--ry-font-display); /* plugin page titles */
+  --ng-display-size: 26px;
+  --ng-display-weight: 500;
+  --ng-display-tracking: 0;
+  --ng-display-case: none;
+  --ng-font-label: var(--ry-font-mono);      /* Quick Access section labels */
+  --ng-label-weight: 500;
+}

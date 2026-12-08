@@ -1,0 +1,310 @@
+/* Ryoku — controls.css  (bigpicture, MainMenu, QuickAccess)
+ * Buttons, toggles, sliders, dropdowns, dialogs, context menus, settings rows.
+ * Grammar: 1px hairlines at rest, 2px bone for the active thing, inverted (bone fill, ink text)
+ * for a focused button or menu item. Red only where it means something: Play, destructive.
+ * No glow, no drop shadow, no gradients; soft corners (--ry-radius), pill toggles and sliders.
+ * MainMenu/QuickAccess load Steam's stylesheets after CSS Loader's, so equal specificity
+ * loses there: every rule carries `.BasicUI` (+1 class) and focus states use !important.
+ */
+
+/* ── Focus ring ──────────────────────────────────────────── */
+/* Steam draws focus for most rows/buttons/cards with one overlay element that follows the
+ * focused element. Ryoku: a 2px bone line on the element's corners, no blur. */
+.BasicUI .focusring_FocusRing,
+.focusring_FocusRing {
+  border-radius: var(--ry-radius) !important;
+  outline: var(--ry-weight-active) solid var(--ry-active) !important;
+  outline-offset: 2px !important;
+  box-shadow: none !important;
+}
+.focusring_FocusRing::before,
+.focusring_FocusRing::after {
+  border-radius: var(--ry-radius) !important;
+  box-shadow: none !important;
+}
+
+/* ── Buttons ─────────────────────────────────────────────── */
+.BasicUI button.DialogButton,
+.BasicUI button.DialogButton:enabled {
+  background: var(--ry-bg-1);
+  color: var(--ry-text-0);
+  border: var(--ry-hairline);
+  border-radius: var(--ry-radius);
+  box-shadow: none;
+}
+.BasicUI button.DialogButton:enabled.gpfocus,
+.BasicUI button.DialogButton:enabled:focus,
+.BasicUI button.DialogButton:enabled:hover {
+  background: var(--ry-active) !important;
+  color: var(--ry-on-fill) !important;
+  border-color: var(--ry-active) !important;
+  box-shadow: none !important;
+}
+.BasicUI button.DialogButton:enabled:is(.gpfocus, :focus, :hover) :is(svg, .gamepaddialog_DropDownControlButtonContents, .dropdownlabel_DropDownLabelTitle) {
+  color: var(--ry-on-fill) !important;
+}
+/* Disabled: reserved → hatch */
+.BasicUI button.DialogButton[disabled] {
+  background-color: var(--ry-bg-0);
+  background-image: var(--ry-hatch);
+  color: var(--ry-label);
+  border: 1px solid var(--ry-line);
+  opacity: 1;
+}
+.BasicUI button.DialogButton[disabled].gpfocus {
+  background-color: var(--ry-bg-0) !important;
+  color: var(--ry-text-1) !important;
+  border-color: var(--ry-active) !important;
+}
+/* Primary: outlined in bone at rest, inverted on focus like every button */
+.BasicUI button.DialogButton:enabled.Primary {
+  border-color: var(--ry-bone-2);
+}
+.BasicUI button.DialogButton:enabled.gpfocus.gamepadcontextmenu_Destructive {
+  background: var(--ry-danger) !important;
+  border-color: var(--ry-danger) !important;
+  color: var(--ry-on-shu) !important;
+}
+.BasicUI button.gamepaddropdown_DropDownControlButton.DialogButton {
+  background: var(--ry-bg-0);
+  border: var(--ry-hairline);
+  border-radius: var(--ry-radius);
+}
+
+/* ── Rows (Settings, Quick Access, Decky plugin panels) ──── */
+.BasicUI .gamepaddialog_Field,
+.BasicUI .gamepaddialog_Field::before,
+.BasicUI .gamepaddialog_Field.gamepaddialog_HighlightOnFocus::after,
+.BasicUI .gamepaddialog_Toggle,
+.BasicUI .gamepaddialog_Toggle::before,
+.BasicUI .gamepaddialog_Toggle::after,
+.BasicUI .gamepaddialog_Toggle.gpfocus::after,
+.BasicUI .gamepadslider_SliderControlAndNotches,
+.BasicUI .gamepadslider_EditableValue,
+.BasicUI .DialogCheckbox_Container,
+.BasicUI .DialogCheckbox {
+  border-radius: var(--ry-radius) !important;
+}
+.BasicUI .gamepaddialog_Toggle.gpfocus::after {
+  border-color: var(--ry-active) !important;
+}
+.BasicUI .DialogCheckbox_Container.gpfocus .DialogCheckbox {
+  background: var(--ry-active);
+}
+
+/* ── Toggles: hairline pill rail; on = bone rail, ink knob ── */
+.BasicUI .gamepaddialog_ToggleRail {
+  background: var(--ry-bg-0);
+  border: var(--ry-hairline);
+  border-radius: var(--ry-pill);
+}
+.BasicUI .gamepaddialog_ToggleRail::before {
+  background: var(--ry-active);
+  border-radius: var(--ry-pill);
+}
+.BasicUI .gamepaddialog_ToggleSwitch {
+  border-radius: var(--ry-pill);
+  background: var(--ry-text-1);
+  box-shadow: none;
+}
+.BasicUI .gamepaddialog_Toggle.gamepaddialog_On .gamepaddialog_ToggleSwitch {
+  background: var(--ry-on-fill);
+  box-shadow: inset 0 0 0 1px var(--ry-active);
+}
+.BasicUI .gamepaddialog_Field.gpfocuswithin .gamepaddialog_ToggleRail {
+  border-color: var(--ry-active);
+}
+
+/* ── Sliders: a 1px-weight bone track; Steam sets --left-track-color on the track itself ── */
+.BasicUI,
+.BasicUI .gamepadslider_SliderTrack {
+  --left-track-color: var(--ry-active);
+}
+.BasicUI .gamepadslider_SliderTrack {
+  border-radius: var(--ry-pill);
+}
+.BasicUI .gamepadslider_SliderHandle {
+  border-radius: var(--ry-pill);
+  background: var(--ry-text-0);
+  box-shadow: 0 0 0 1px var(--ry-bg-0);
+}
+.BasicUI .gamepaddialog_Field.gpfocuswithin .gamepadslider_SliderControlAndNotches.gpfocus .gamepadslider_SliderHandle {
+  background: var(--ry-active) !important;
+  box-shadow: 0 0 0 1px var(--ry-bg-0), 0 0 0 3px var(--ry-active) !important;
+}
+.BasicUI .gamepadslider_SliderNotchTick {
+  background-color: var(--ry-frame);
+}
+.BasicUI .gamepadslider_SliderNotchTick.gamepadslider_TickActive {
+  background-color: var(--ry-active);
+}
+.BasicUI .gamepadslider_DescriptionValue,
+.BasicUI .gamepadslider_EditableValue {
+  color: var(--ry-data);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Progress bars ───────────────────────────────────────── */
+.BasicUI .progressbar_ProgressBar {
+  border-radius: var(--ry-radius);
+}
+
+/* ── Settings rows ───────────────────────────────────────── */
+.BasicUI .gamepaddialog_Field.gamepaddialog_WithBottomSeparatorThick::after,
+.BasicUI .gamepaddialog_Field.gamepaddialog_WithBottomSeparator::after {
+  background: var(--ry-line);
+}
+.BasicUI .gamepaddialog_FieldLabel {
+  color: var(--ry-text-0);
+}
+.BasicUI .gamepaddialog_FieldDescription {
+  color: var(--ry-text-1);
+}
+.BasicUI .gamepaddialog_FieldDescription a {
+  color: var(--ry-text-0);
+  text-decoration-color: var(--ry-frame);
+}
+/* Focused row: ink 2 (raised, selected row), a hairline frame and a 2px bone bar.
+ * Steam colours it with a static #3d4450 and a forwards fade animation
+ * (ItemFocusAnim-darkGreySettings); animations beat normal declarations, so the animation is
+ * swapped for a one-keyframe one that holds the same colour (nothing moves). */
+@keyframes ry-row-focus {
+  0%, 100% { background-color: var(--ry-sel-fill); }
+}
+.BasicUI .gamepaddialog_Field.gamepaddialog_Field.gamepaddialog_HighlightOnFocus:is(.gpfocus, .gpfocuswithin) {
+  background: var(--ry-sel-fill);
+  animation-name: ry-row-focus;
+  box-shadow: inset var(--ry-weight-active) 0 0 var(--ry-active), inset 0 0 0 1px var(--ry-frame);
+}
+/* Rows nested inside rows (Decky panels, Game Properties): only the outer one gets the focus
+ * fill and bar, otherwise the inner row draws a second, offset highlight. */
+.BasicUI .gamepaddialog_Field.gamepaddialog_HighlightOnFocus .gamepaddialog_Field.gamepaddialog_Field.gamepaddialog_HighlightOnFocus:is(.gpfocus, .gpfocuswithin) {
+  background: transparent;
+  box-shadow: none;
+  animation-name: none;
+}
+.BasicUI .gamepaddialog_BasicTextInput {
+  background: var(--ry-bg-0);
+  border: var(--ry-hairline);
+  border-radius: var(--ry-radius);
+  color: var(--ry-text-0);
+}
+.BasicUI .gamepaddialog_BasicTextInput.gpfocus {
+  border-color: var(--ry-active);
+  box-shadow: inset 0 -1px 0 var(--ry-active);
+}
+
+/* ── Settings page (Settings, Game Properties, Notes) ────── */
+/* The dialog itself carries the backdrop (canvas.css); the content column is ink so long
+ * pages read cleanly, the sidebar sits on the backdrop behind a hairline. */
+.BasicUI .gamepadpagedsettings_PagedSettingsDialog .gamepadpagedsettings_PagedSettingDialog_ContentColumn {
+  background: color-mix(in srgb, var(--ry-bg-0) 88%, transparent);
+  box-shadow: inset 1px 0 0 var(--ry-line);
+}
+.BasicUI .gamepadpagedsettings_PagedSettingsDialog_PageListColumn {
+  background: transparent;
+}
+/* Sidebar: bone 2 text; current page = bone text with a 2px bone bar; focused = inverted */
+.BasicUI .gamepadpagedsettings_PagedSettingsDialog_PageListItem {
+  color: var(--ry-text-1);
+  background: transparent;
+  border-radius: var(--ry-radius);
+}
+.BasicUI .gamepadpagedsettings_PagedSettingsDialog_PageListItem.gamepadpagedsettings_Active {
+  background: var(--ry-sel-fill);
+  color: var(--ry-text-0);
+  box-shadow: inset var(--ry-weight-active) 0 0 var(--ry-active);
+}
+.BasicUI .gamepadpagedsettings_PagedSettingsDialog_PageListItem:is(:focus, .gpfocus) {
+  background: var(--ry-active) !important;
+  color: var(--ry-on-fill) !important;
+  box-shadow: none !important;
+}
+.BasicUI .gamepadpagedsettings_PagedSettingsDialog_PageListItem.gamepadpagedsettings_Active:not(:focus):not(.gpfocus) svg {
+  color: var(--ry-text-0) !important;
+}
+.BasicUI .gamepadpagedsettings_PagedSettingsDialog_PageListItem:is(:focus, .gpfocus) svg {
+  color: var(--ry-on-fill) !important;
+}
+
+/* Storage bars: games bone, workshop bone 2, free space = hatch */
+.BasicUI .contentmanagement_DriveUsageGames { background-color: var(--ry-bone); }
+.BasicUI .contentmanagement_DriveUsageWorkshop { background-color: var(--ry-bone-2); }
+.BasicUI .contentmanagement_DriveUsageFreeSpace {
+  background-color: var(--ry-bg-0);
+  background-image: var(--ry-hatch);
+  box-shadow: inset 0 0 0 1px var(--ry-line);
+}
+.BasicUI .contentmanagement_AppBody { border-radius: var(--ry-radius); }
+
+/* ── Dialogs: ink panel, hairline frame, the vermilion brush chip in a corner ── */
+.BasicUI .gamepaddialog_ModalPosition > .gamepaddialog_GamepadDialogContent {
+  background-color: var(--ry-bg-1);
+  background-image: var(--ry-ticks);
+  background-position: var(--ry-ticks-pos);
+  background-size: var(--ry-ticks-size);
+  background-repeat: no-repeat;
+  border: var(--ry-hairline);
+  border-radius: var(--ry-radius-lg);
+  box-shadow: none;
+}
+.BasicUI .gamepadui_GamepadDialogOverlay .ModalOverlayBackground {
+  background: color-mix(in srgb, var(--ry-bg-0) 86%, transparent);
+}
+
+/* ── Context menus (game ≡ menu, power menu) ─────────────── */
+.BasicUI .gamepadcontextmenu_contextMenuContents {
+  background-color: var(--ry-bg-1);
+  background-image: var(--ry-ticks);
+  background-position: var(--ry-ticks-pos);
+  background-size: var(--ry-ticks-size);
+  background-repeat: no-repeat;
+  border: var(--ry-hairline);
+  border-radius: var(--ry-radius-lg);
+  box-shadow: none;
+}
+.BasicUI .gamepadcontextmenu_contextMenuItem:not(.gamepadcontextmenu_Focused):not(.gamepadcontextmenu_active):not(.gamepadcontextmenu_Selected) {
+  background: transparent;
+  color: var(--ry-text-0);
+}
+.BasicUI .gamepadcontextmenu_contextMenuItem.gamepadcontextmenu_Selected:not(.gamepadcontextmenu_Focused) {
+  background: var(--ry-bg-2);
+  box-shadow: inset var(--ry-weight-active) 0 0 var(--ry-active);
+}
+.BasicUI .gamepadcontextmenu_contextMenuItem.gamepadcontextmenu_Focused {
+  background: var(--ry-active) !important;
+  color: var(--ry-on-fill) !important;
+  box-shadow: none;
+}
+/* Play / Launch / Resume: the vermilion mark. Play/Launch are CSS Loader translation names, so
+ * they're matched by a partial-word substring CSS Loader leaves alone (see Slate's
+ * docs/selectors.md). Installs and updates stay inverted bone. */
+.BasicUI .gamepadcontextmenu_contextMenuItem.gamepadcontextmenu_Focused:is(.gamepadcontextmenu_Positive, [class^="Pla"], [class*=" Pla"], [class^="Launc"], [class*=" Launc"], .Resume) {
+  background: var(--ry-shu) !important;
+  color: var(--ry-on-shu) !important;
+  box-shadow: none;
+}
+.BasicUI .gamepadcontextmenu_contextMenuItem.gamepadcontextmenu_Focused.gamepadcontextmenu_Destructive {
+  background: var(--ry-danger) !important;
+  color: var(--ry-on-shu) !important;
+  box-shadow: none;
+}
+.BasicUI .gamepadcontextmenu_contextMenuItem.gamepadcontextmenu_MenuSectionHeader {
+  color: var(--ry-label);
+}
+.BasicUI .gamepadcontextmenu_contextMenuItem.menuChecked {
+  color: var(--ry-text-0);
+}
+.BasicUI .gamepadcontextmenu_ContextMenuSeparator {
+  background-color: var(--ry-line);
+}
+
+/* ── Decky-Library plugin pages ──────────────────────────── */
+/* Their primary buttons (`.primary`, lowercase; Steam's own is `.Primary`) are bone at rest, so the
+ * inverted focus above would look unchanged: focused, they take the plugin skin's hot colour
+ * (vermilion) instead. */
+.BasicUI button.DialogButton.primary:enabled:is(.gpfocus, :focus, :hover) {
+  background: var(--ng-primary-hot, var(--ry-shu)) !important;
+  color: var(--ng-primary-hot-text, var(--ry-on-shu)) !important;
+  border-color: var(--ng-primary-hot, var(--ry-shu)) !important;
+}
